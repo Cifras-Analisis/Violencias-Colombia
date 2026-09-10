@@ -134,6 +134,10 @@
   tfoot th{background:var(--panel);border-top:2px solid var(--linea)}
   .tabla-caja{max-height:430px;overflow:auto;border:1px solid var(--linea);border-radius:5px}
   .nota{font-size:11.5px;color:var(--suave);margin-top:8px;line-height:1.5}
+  /* pie de aviso para territorios pequeños: se lee como nota al pie, no como alarma */
+  .pieAviso{margin-top:7px;padding:7px 10px;border-left:3px solid var(--ambar);
+    background:#fdf8ec;color:#7a5c17;font-size:11.5px;line-height:1.5;border-radius:0 4px 4px 0}
+  .pieAviso b{color:#5d4610}
   .aviso{background:#fdf4e3;border:1px solid #ecd39a;color:#7d5a15;padding:8px 11px;
          border-radius:5px;font-size:12px;margin-top:10px}
   .def{font-size:12.5px;color:#4d5666}
@@ -259,8 +263,10 @@
             <svg class="cv" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" stroke="#6c757d" stroke-width="1.6" fill="none"/></svg>
           </button>
           <div class="panelDd">
-            <h4>Rangos predefinidos</h4>
+            <h4>Definiciones formales</h4>
             <div class="chips" id="presetsEdad"></div>
+            <h4 id="tJuventud">Comparables con la juventud ampliada</h4>
+            <div class="chips" id="presetsJuventud"></div>
             <h4>Tramos sueltos <span id="edadInfo" style="text-transform:none;font-weight:400"></span></h4>
             <div class="chips" id="edades"></div>
             <h4>Rango propio</h4>
@@ -447,14 +453,32 @@ const listaEdades=c=>c.edades==='inmlcf'?D.inmlcf.edades:(c.edades==='ponal'?D.p
 const mpioPasa=(mi,ft)=>!ft?true:(ft.tipo==='dpto'?DPTO_DE[mi]===ft.v:MPIOS[mi]===ft.v);
 const MAPA_PONAL={0:[0,1,2],1:[3],2:[4,5,6,7,8,9,10,11,12,13,14,15,16,17]};
 
-const PRESETS=[
-  ['Todas',null],['Primera infancia (0-4)',[0]],['Infancia (0-13)',[0,1,2]],
-  ['Niñez y adolescencia (0-17)',[0,1,2,3]],['Adolescencia (14-17)',[3]],
-  ['Juventud legal (14-28)',[3,4,5,6]],['Juventudes ampliada (14-34)',[3,4,5,6,7]],
-  ['Jóvenes adultos (18-28)',[4,5,6]],['Adultez (29-59)',[7,8,9,10,11,12]],
+/* Los tramos del INMLCF cortan en 0-4, 5-9, 10-13, 14-17, 18-19, 20-24, 25-28,
+   29-34, 35-39... Solo se ofrecen rangos que caen exactamente en esos cortes: una
+   definición como la juventud de la ONU (15-24) NO se puede armar sin partir el
+   tramo 14-17, así que en vez de aproximarla en silencio no se incluye. */
+const PRESETS_FORMALES=[
+  ['Todas las edades',null],
+  ['Menores de 14 (0-13)',[0,1,2]],
+  ['Niños, niñas y adolescentes (0-17)',[0,1,2,3]],
+  ['Adolescencia — SRPA (14-17)',[3]],
+  ['Juventud — Ley 1622 (14-28)',[3,4,5,6]],
+  ['Mayoría de edad (18 y más)',[4,5,6,7,8,9,10,11,12,13,14,15,16,17]],
+  ['Adultez (29-59)',[7,8,9,10,11,12]],
   ['Persona mayor (60 y más)',[13,14,15,16,17]],
-  ['18 y más',[4,5,6,7,8,9,10,11,12,13,14,15,16,17]],
 ];
+// Ventanas alternativas de juventud, todas comparables entre sí y con la ampliada
+const PRESETS_JUVENTUD=[
+  ['Juventud ampliada (14-34)',[3,4,5,6,7]],
+  ['Juventud temprana (14-24)',[3,4,5]],
+  ['Jóvenes adultos (18-28)',[4,5,6]],
+  ['Jóvenes 18-34',[4,5,6,7]],
+  ['Jóvenes 18-24',[4,5]],
+  ['Jóvenes 20-34',[5,6,7]],
+  ['Adultos jóvenes (25-34)',[6,7]],
+  ['Adolescencia y juventud (10-28)',[2,3,4,5,6]],
+];
+const PRESETS=PRESETS_FORMALES.concat(PRESETS_JUVENTUD);
 
 // ------------------------------------------------------------------ cálculo
 function calcularDai(sel){
@@ -540,6 +564,11 @@ function valores(sel){
 // ------------------------------------------------------------------ clasificación
 function jenks(datos,k){
   const d=datos.slice().sort((a,b)=>a-b), n=d.length;
+  // Con pocos valores DISTINTOS la programación dinámica deja huecos y el
+  // recorrido hacia atrás se sale del arreglo. En ese caso los propios valores
+  // son los cortes.
+  const unicos=[...new Set(d)];
+  if(unicos.length<=k) return unicos.slice(0,-1);
   if(n<=k) return d.slice(0,-1);
   const m1=Array.from({length:n+1},()=>new Float64Array(k+1));
   const m2=Array.from({length:n+1},()=>new Float64Array(k+1).fill(Infinity));
@@ -556,7 +585,12 @@ function jenks(datos,k){
     m1[l][1]=1;m2[l][1]=s2-(s1*s1)/w;
   }
   const cs=[];let kk=n;
-  for(let j=k;j>=2;j--){const id=m1[kk][j]-1;cs.unshift(d[id]);kk=id;}
+  for(let j=k;j>=2;j--){
+    if(!m1[kk]) break;                 // red de seguridad: nunca salirse del arreglo
+    const id=m1[kk][j]-1;
+    if(!(id>=0&&id<n)) break;
+    cs.unshift(d[id]); kk=id;
+  }
   return cs;
 }
 function cortes(vals,metodo,k){
@@ -757,10 +791,13 @@ function dibujarGrafica(datos){
   sv+='</svg>';
   document.getElementById('grafica').innerHTML=sv;
   activarGlobo(px,esc,n,ml,mr,W);
-  document.getElementById('notaGrafica').textContent = S.medida==='tasa'
+  const base = S.medida==='tasa'
     ? 'Tasa = casos ÷ población del mismo año, edad, sexo y territorio × 100.000.'
       +(S.agrupar?' En rangos agrupados el denominador son personas-año.':'')
     : 'Conteo de casos registrados.';
+  const pp = datos[0].r.pob.length
+    ? datos[0].r.pob.reduce((a,b)=>a+b,0)/datos[0].r.pob.length : 0;
+  document.getElementById('notaGrafica').innerHTML = base + avisoTerritorioPequeno(pp);
 }
 
 /* Globo comparativo: al señalar un punto muestra el valor de TODAS las series en
@@ -806,6 +843,20 @@ function activarGlobo(px,esc,n,ml,mr,W){
   });
 }
 
+/* En territorios pequeños la tasa es inestable: con 4.000 habitantes un solo caso
+   vale 25 puntos por 100.000. El aviso dice cuánto vale un caso en la selección
+   actual, que es más útil que una advertencia genérica. */
+const UMBRAL_POBLACION = 50000;
+function avisoTerritorioPequeno(pobPromedio){
+  if(S.medida!=='tasa' || !pobPromedio || pobPromedio>=UMBRAL_POBLACION) return '';
+  const unCaso = 100000/pobPromedio;
+  return '<div class="pieAviso">⚠ Territorio de población pequeña ('
+    + fmtInt(Math.round(pobPromedio)) + ' habitantes en promedio). Aquí <b>un solo caso '
+    + 'equivale a ' + fmt(unCaso) + ' puntos</b> de la tasa por 100.000, así que un cambio '
+    + 'de uno o dos casos mueve la cifra mucho más que en un municipio grande. '
+    + 'Conviene leer también las cifras absolutas o agrupar varios años.</div>';
+}
+
 function dibujarKpis(d){
   const tot=d.r.casos.reduce((a,b)=>a+b,0), pt=d.r.pob.reduce((a,b)=>a+b,0);
   const tasa=pt?tot/pt*1e5:null, prom=d.r.pob.length?pt/d.r.pob.length:0;
@@ -830,12 +881,12 @@ function dibujarDonut(datos){
       <circle cx="75" cy="62" r="${R}" fill="none" stroke="var(--teal)" stroke-width="12"
         stroke-linecap="round" stroke-dasharray="${(C*frac).toFixed(1)} ${C.toFixed(1)}"
         transform="rotate(-90 75 62)"/>
-      <text x="75" y="60" text-anchor="middle" font-size="20" font-weight="650" fill="#2a9d8f">
+      <text x="75" y="60" text-anchor="middle" font-size="21" font-weight="700" fill="#2b2d42">
         ${tasa===null?fmtInt(tot):fmt(tasa)}</text>
-      <text x="75" y="77" text-anchor="middle" font-size="10" fill="#6c757d">
+      <text x="75" y="77" text-anchor="middle" font-size="10" fill="#5a6472">
         ${S.medida==='tasa'?'por 100.000':'casos'}</text>
-      <text x="75" y="95" text-anchor="middle" font-size="10"
-        fill="${va===null?'#6c757d':(va>0?'#e76f51':'#2a9d8f')}">
+      <text x="75" y="95" text-anchor="middle" font-size="10.5" font-weight="600"
+        fill="${va===null?'#5a6472':(va>0?'#c2452c':'#1d7a6d')}">
         ${va===null?'':(va>0?'▲':'▼')+' '+Math.abs(va).toFixed(1)+'% en el periodo'}</text>
     </svg>`;
 }
@@ -865,8 +916,14 @@ function dibujarMapa(){
   const lims=[Math.min(...vals),...cs,Math.max(...vals)];
   let leg=`<div style="font-size:10px;color:var(--suave);margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em">`
     +(S.medida==='tasa'?'Tasa × 100.000':'Casos')+`</div>`;
-  for(let i=0;i<k;i++)
-    leg+=`<div><i style="background:${colorClase(i,k)}"></i>${fmt(lims[i])} – ${fmt(lims[i+1])}</div>`;
+  for(let i=0;i<k;i++){
+    // con pocos valores distintos aparecen clases vacías (mismo inicio y fin):
+    // se muestran como un valor único en vez de un rango que no dice nada
+    const a=lims[i], b=lims[i+1];
+    if(a===b && k>1 && i<k-1) continue;
+    leg+=`<div><i style="background:${colorClase(i,k)}"></i>`
+       +(a===b?fmt(a):`${fmt(a)} – ${fmt(b)}`)+`</div>`;
+  }
   document.getElementById('leyenda').innerHTML=leg;
   const orden=Object.keys(val).filter(d=>val[d]!==null).sort((a,b)=>val[b]-val[a]).slice(0,5);
   document.getElementById('rankingMapa').innerHTML=
@@ -940,8 +997,24 @@ function dibujarTabla(){
     +`<td>${f.tasa===null?'—':fmt(f.tasa)}</td></tr>`);
   h+=`</tbody><tfoot><tr><th>Total</th><th>${fmtInt(filas.reduce((a,b)=>a+b.casos,0))}</th><th></th><th></th></tr></tfoot>`;
   t.innerHTML=h; t.dataset.csv=JSON.stringify(filas);
-  document.getElementById('notaTabla').textContent=
-    filas.length+' filas. La población se muestra solo donde el denominador está definido sin ambigüedad.';
+  // en desgloses territoriales el aviso mira la fila más pequeña que se está mostrando
+  const conPob=filas.filter(f=>f.pob);
+  let aviso='';
+  if(S.medida==='tasa' && conPob.length){
+    if(S.desglose==='mpio'||S.desglose==='dpto'){
+      const chicas=conPob.filter(f=>f.pob<UMBRAL_POBLACION);
+      if(chicas.length) aviso='<div class="pieAviso">⚠ '+chicas.length+' de las '
+        +conPob.length+' filas corresponden a territorios de menos de '
+        +fmtInt(UMBRAL_POBLACION)+' habitantes. En ellos un solo caso puede mover la tasa '
+        +'varias decenas de puntos, así que sus valores no son comparables de frente con los '
+        +'de territorios grandes.</div>';
+    } else {
+      aviso=avisoTerritorioPequeno(conPob.reduce((a,b)=>a+b.pob,0)/conPob.length);
+    }
+  }
+  document.getElementById('notaTabla').innerHTML =
+    filas.length+' filas. La población se muestra solo donde el denominador está definido '
+    +'sin ambigüedad.'+aviso;
 }
 function poblacionDesglosada(c){
   if(!c.poblacion||S.desglose==='tipo') return null;
@@ -980,22 +1053,36 @@ function pintarTipos(){
     S.tipos.has(i)?S.tipos.delete(i):S.tipos.add(i); pintarTipos(); render();});
 }
 function pintarEdades(){
-  const c=cfg(),cont=document.getElementById('edades'),pre=document.getElementById('presetsEdad');
+  const c=cfg(),cont=document.getElementById('edades');
+  const pre=document.getElementById('presetsEdad'), juv=document.getElementById('presetsJuventud');
+  const tj=document.getElementById('tJuventud');
   if(c.edades==='ninguno'){
     cont.innerHTML='<span class="nota">Esta fuente no publica la edad de la víctima.</span>';
-    pre.innerHTML=''; return;
+    pre.innerHTML=''; juv.innerHTML=''; tj.style.display='none'; return;
   }
   chips(cont,listaEdades(c),S.edades,i=>{
     S.edades.has(i)?S.edades.delete(i):S.edades.add(i); pintarEdades(); render();});
   document.getElementById('edadInfo').textContent=c.edades==='ponal'?'(la PONAL solo publica tres)':'';
-  pre.innerHTML='';
-  const lista=c.edades==='inmlcf'?PRESETS
-    :[['Todas',null],['Menores',[0]],['Adolescentes',[1]],['Adultos',[2]]];
-  lista.forEach(([n,ids])=>{
-    const b=document.createElement('span'); b.className='chip pre'; b.textContent=n;
-    b.onclick=()=>{S.edades=new Set(ids||[]);pintarEdades();render();};
-    pre.appendChild(b);
-  });
+
+  const poner=(destino,lista)=>{
+    destino.innerHTML='';
+    lista.forEach(([n,ids])=>{
+      const sel = ids ? (ids.length===S.edades.size && ids.every(i=>S.edades.has(i)))
+                      : S.edades.size===0;   // «Todas» se marca cuando no hay tramos elegidos
+      const b=document.createElement('span');
+      b.className='chip pre'+(sel?' on':''); b.textContent=n;
+      b.onclick=()=>{S.edades=new Set(ids||[]);pintarEdades();render();};
+      destino.appendChild(b);
+    });
+  };
+  if(c.edades==='inmlcf'){
+    poner(pre,PRESETS_FORMALES); poner(juv,PRESETS_JUVENTUD);
+    tj.style.display='';
+  } else {
+    // la PONAL solo tiene tres tramos: no hay ventanas de juventud que comparar
+    poner(pre,[['Todas',null],['Menores',[0]],['Adolescentes',[1]],['Adultos',[2]]]);
+    juv.innerHTML=''; tj.style.display='none';
+  }
   pintarRangos();
 }
 function pintarRangos(){
@@ -1200,6 +1287,18 @@ function init(){
   document.getElementById('metodologia').innerHTML=D.meta.metodologia;
   initFuente(); pintarSeries(); render();
 }
+
+/* Punto de acceso para auditar las cifras desde la consola del navegador, sin
+   tener que fiarse de lo que muestra la interfaz. Por ejemplo:
+     tablero.estado.fuente='inmlcf'; tablero.estado.nivel='mpio';
+     tablero.estado.terr='05001'; tablero.calcular()
+   Devuelve casos, población y tasa de la selección vigente. */
+window.tablero = {
+  estado: S, datos: D,
+  calcular: () => valores(snapshot('consulta')),
+  redibujar: render,
+};
+
 init();
 }
 document.body.insertAdjacentHTML('afterbegin','<div id="cargando" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#e9ecef;z-index:200;font:14px system-ui;color:#6c757d">Cargando datos…</div>');
