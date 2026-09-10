@@ -1,0 +1,2203 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Violencias y Juventudes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap">
+
+<style>
+/* ---------------------------------------------------------------
+   Paleta. El bloque :root define el tema claro completo; los dos
+   bloques siguientes solo redefinen tokens para el tema oscuro.
+   --------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --plano:      #e9ecf1;
+  --sup:        #ffffff;
+  --sup-2:      #f4f6f9;
+  --tinta:      #11151c;
+  --tinta-2:    #59616f;
+  --tenue:      #6f7787;
+  --linea:      #dde2e9;
+  --linea-2:    #eef1f5;
+  --acento:     #2f4b7c;
+  --acento-sup: #e8edf6;
+  --barra:      #3f7fd0;
+  --barra-sel:  #14406f;
+  --reja:       #e6eaf0;
+
+  --s1: #2a78d6;  --s2: #eb6834;  --s3: #1baf7a;
+  --s4: #eda100;  --s5: #e87ba4;  --s6: #008300;
+
+  --r0: #eef4fd; --r1: #cde2fb; --r2: #9ec5f4; --r3: #6da7ec;
+  --r4: #3987e5; --r5: #256abf; --r6: #184f95; --r7: #0d366b;
+
+  --sombra: 0 1px 2px rgba(17,21,28,.04), 0 8px 24px -18px rgba(17,21,28,.28);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --plano:      #0c0f14;
+    --sup:        #151920;
+    --sup-2:      #1b2029;
+    --tinta:      #f1f4f8;
+    --tinta-2:    #a8b1c0;
+    --tenue:      #79828f;
+    --linea:      #262c37;
+    --linea-2:    #1e232c;
+    --acento:     #8fb0e0;
+    --acento-sup: #1c2534;
+    --barra:      #4d90e0;
+    --barra-sel:  #b7d3f6;
+    --reja:       #232935;
+
+    --s1: #3987e5;  --s2: #d95926;  --s3: #199e70;
+    --s4: #c98500;  --s5: #d55181;  --s6: #17a217;
+
+    --r0: #171d27; --r1: #0d366b; --r2: #184f95; --r3: #256abf;
+    --r4: #3987e5; --r5: #5598e7; --r6: #86b6ef; --r7: #b7d3f6;
+
+    --sombra: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --plano:      #0c0f14;
+  --sup:        #151920;
+  --sup-2:      #1b2029;
+  --tinta:      #f1f4f8;
+  --tinta-2:    #a8b1c0;
+  --tenue:      #79828f;
+  --linea:      #262c37;
+  --linea-2:    #1e232c;
+  --acento:     #8fb0e0;
+  --acento-sup: #1c2534;
+  --barra:      #4d90e0;
+  --barra-sel:  #b7d3f6;
+  --reja:       #232935;
+
+  --s1: #3987e5;  --s2: #d95926;  --s3: #199e70;
+  --s4: #c98500;  --s5: #d55181;  --s6: #17a217;
+
+  --r0: #171d27; --r1: #0d366b; --r2: #184f95; --r3: #256abf;
+  --r4: #3987e5; --r5: #5598e7; --r6: #86b6ef; --r7: #b7d3f6;
+
+  --sombra: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.8);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--plano);
+  color: var(--tinta);
+  font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.envoltura { max-width: 1180px; margin: 0 auto; padding: 0 20px 72px; }
+
+/* ---------------- Encabezado ---------------- */
+.cabecera { padding: 44px 0 26px; }
+.marca {
+  font: 500 11px/1 "Instrument Sans", sans-serif;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--tinta-2);
+  display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
+}
+.marca::after { content: ""; flex: 1; height: 1px; background: var(--linea); }
+h1 {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 500; font-size: clamp(34px, 5.4vw, 54px); line-height: 1.05;
+  margin: 0 0 14px; letter-spacing: -.015em; text-wrap: balance;
+}
+h1 em { font-style: italic; color: var(--acento); }
+.entrada { max-width: 62ch; color: var(--tinta-2); font-size: 17px; margin: 0 0 20px; }
+.credito { font-size: 13px; color: var(--tenue); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.credito b { color: var(--tinta-2); font-weight: 600; }
+
+/* ---------------- Barra de controles ---------------- */
+.controles {
+  position: sticky; top: 0; z-index: 40;
+  background: color-mix(in srgb, var(--plano) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea);
+  margin-bottom: 30px;
+}
+.controles-caja { max-width: 1180px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; }
+.grupo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.etiqueta { font-size: 11px; letter-spacing: .11em; text-transform: uppercase; color: var(--tenue); font-weight: 600; }
+
+.chip {
+  font: inherit; font-size: 13px; line-height: 1;
+  padding: 7px 11px; border-radius: 999px;
+  border: 1px solid var(--linea); background: var(--sup); color: var(--tinta-2);
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  transition: background .12s, border-color .12s, color .12s;
+}
+.chip:hover { border-color: var(--tinta-2); color: var(--tinta); }
+.chip[aria-pressed="true"] { background: var(--acento-sup); border-color: var(--acento); color: var(--tinta); font-weight: 600; }
+.chip .punto { width: 9px; height: 9px; border-radius: 3px; background: currentColor; flex: none; }
+.chip:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+.oculta { display: none !important; }
+#btn-filtros { display: none; }
+@media (max-width: 760px) {
+  #btn-filtros { display: inline-block; }
+  .plegable { display: none; }
+  body.filtros-abiertos .plegable { display: flex; }
+  body.filtros-abiertos .plegable.oculta { display: none !important; }
+}
+
+.destacado {
+  border-color: var(--acento); background: var(--sup);
+  color: var(--tinta); font-weight: 600; padding: 8px 14px;
+}
+.destacado[aria-pressed="true"] { background: var(--acento); color: var(--sup); border-color: var(--acento); }
+
+select {
+  font: inherit; font-size: 13px; padding: 6px 8px; border-radius: 7px;
+  border: 1px solid var(--linea); background: var(--sup); color: var(--tinta);
+  max-width: 100%; min-width: 0;
+}
+#sel-dpto, #sel-mpio { max-width: min(15rem, 100%); text-overflow: ellipsis; }
+.grupo { min-width: 0; }
+.enlace {
+  background: none; border: none; padding: 4px 2px; font: inherit; font-size: 13px;
+  color: var(--tinta-2); cursor: pointer; text-decoration: underline;
+  text-underline-offset: 3px; text-decoration-color: var(--linea);
+}
+.enlace:hover { color: var(--tinta); }
+
+/* ---------------- Secciones y tarjetas ---------------- */
+section { margin-bottom: 40px; scroll-margin-top: 90px; }
+.rotulo {
+  display: flex; align-items: baseline; gap: 12px; margin: 0 0 4px;
+  font: 600 11px/1 "Instrument Sans", sans-serif;
+  letter-spacing: .15em; text-transform: uppercase; color: var(--tinta-2);
+}
+h2 {
+  font-family: "Newsreader", Georgia, serif; font-weight: 500;
+  font-size: clamp(23px, 3vw, 30px); line-height: 1.15; margin: 0 0 6px;
+  letter-spacing: -.01em; text-wrap: balance;
+}
+.bajada { color: var(--tinta-2); font-size: 14.5px; max-width: 70ch; margin: 0 0 18px; }
+
+.tarjeta {
+  background: var(--sup); border: 1px solid var(--linea); border-radius: 12px;
+  padding: 18px 20px 16px; box-shadow: var(--sombra);
+}
+.titulo-t { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 2px; }
+.titulo-t h3 { font-size: 15px; font-weight: 600; margin: 0; letter-spacing: -.005em; }
+.nota { font-size: 12.5px; color: var(--tenue); margin: 2px 0 12px; }
+.nota b { color: var(--tinta-2); font-weight: 600; }
+
+.rejilla { display: grid; gap: 16px; }
+.r2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.r3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mapa-fila { grid-template-columns: minmax(0, 42%) minmax(0, 58%); align-items: start; }
+
+/* ---------------- Indicadores ---------------- */
+.kpis { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; }
+.kpi { background: var(--sup); border: 1px solid var(--linea); border-radius: 12px; padding: 14px 15px 10px; box-shadow: var(--sombra); }
+.kpi .k-tit { font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--tenue); font-weight: 600; min-height: 2.4em; }
+.kpi .k-val { font-size: 27px; font-weight: 600; letter-spacing: -.02em; margin: 6px 0 0; line-height: 1.1; }
+.kpi .k-sub { font-size: 12.5px; color: var(--tinta-2); min-height: 1.5em; }
+.kpi svg { display: block; width: 100%; height: 26px; margin-top: 6px; }
+
+/* ---------------- Piezas de gráfico ---------------- */
+svg { display: block; max-width: 100%; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font-size: 12.5px; color: var(--tinta-2); }
+.leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.leyenda i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+.barras { display: flex; flex-direction: column; gap: 7px; }
+.fila-b { display: grid; grid-template-columns: minmax(90px, 30%) 1fr auto; gap: 10px; align-items: center; font-size: 13px; }
+.fila-b .nom { color: var(--tinta-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fila-b .pista { display: block; background: var(--linea-2); border-radius: 4px; height: 14px; overflow: hidden; }
+.fila-b .relleno { display: block; height: 100%; min-width: 2px; border-radius: 4px; background: var(--barra); }
+.fila-b .val { font-variant-numeric: tabular-nums; color: var(--tinta); font-weight: 600; min-width: 4.5em; text-align: right; }
+.fila-b.activa .nom { color: var(--tinta); font-weight: 600; }
+.fila-b.pulsable { cursor: pointer; }
+.fila-b.pulsable:hover .pista { background: var(--reja); }
+
+.rejilla-tipos { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 10px; }
+.tipo-card {
+  background: var(--sup); border: 1px solid var(--linea); border-radius: 12px;
+  padding: 12px 14px 8px; box-shadow: var(--sombra);
+}
+.tipo-card .t-val { font-size: 22px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
+.tipo-card .t-sub { font-size: 12px; color: var(--tenue); }
+.tipo-card svg { display: block; width: 100%; height: 62px; margin-top: 4px; }
+
+.glosa { display: flex; gap: 10px; align-items: flex-start; }
+.glosa .marca-color { width: 4px; align-self: stretch; border-radius: 3px; flex: none; }
+.glosa h3 { font-size: 14.5px; font-weight: 600; margin: 0 0 3px; }
+.glosa p { margin: 0; font-size: 13px; color: var(--tinta-2); line-height: 1.5; }
+.glosa .cifra { font-weight: 600; color: var(--tinta); font-variant-numeric: tabular-nums; }
+
+.mini { font-size: 11.5px; color: var(--tenue); background: none; border: none;
+        cursor: pointer; padding: 3px 5px; border-radius: 5px; font-family: inherit; }
+.mini:hover { color: var(--tinta); background: var(--sup-2); }
+
+.fila-ctrl { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 9px; }
+.fila-ctrl .etiqueta { flex: none; min-width: 108px; }
+.chip.quitar { padding-right: 7px; }
+.chip .x { opacity: .55; font-weight: 700; margin-left: 2px; }
+.chip .x:hover { opacity: 1; }
+.leyenda i.raya { width: 18px; height: 0; border-top-width: 3px; border-radius: 0; }
+
+.linea-serie { transition: opacity .12s; }
+.atenuada { opacity: .16; }
+
+.tabla-datos { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tabla-datos th, .tabla-datos td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--linea-2); }
+.tabla-datos td.n, .tabla-datos th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.desplaza { overflow-x: auto; }
+
+#pista-flotante {
+  position: fixed; z-index: 90; pointer-events: none; opacity: 0;
+  background: var(--tinta); color: var(--sup); font-size: 12.5px; line-height: 1.45;
+  padding: 8px 11px; border-radius: 8px; max-width: 280px;
+  transition: opacity .1s; box-shadow: 0 6px 22px -8px rgba(0,0,0,.5);
+}
+#pista-flotante b { font-weight: 600; }
+#pista-flotante .t { font-variant-numeric: tabular-nums; }
+
+/* Globo pequeño que dice de qué línea se trata, sin tapar el de la cruceta */
+#etiqueta-linea {
+  position: fixed; z-index: 91; pointer-events: none; opacity: 0;
+  background: var(--sup); color: var(--tinta); font-size: 12.5px; font-weight: 600;
+  line-height: 1.35; padding: 7px 10px; border-radius: 8px; white-space: nowrap;
+  border: 1px solid var(--linea); border-left-width: 4px;
+  box-shadow: 0 6px 22px -8px rgba(0,0,0,.45); transition: opacity .1s;
+}
+#etiqueta-linea .v { display: block; font-weight: 400; color: var(--tinta-2);
+                     font-variant-numeric: tabular-nums; }
+
+.mapa path { stroke: var(--sup); stroke-width: 1.1; cursor: pointer; transition: fill .15s; }
+.mapa path:hover { stroke: var(--tinta); stroke-width: 1.6; }
+.mapa path.sel { stroke: var(--tinta); stroke-width: 2; }
+.escala { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--tenue); margin-top: 8px; }
+.escala .tramos { display: flex; flex: none; }
+.escala .tramos i { width: 22px; height: 9px; display: block; }
+
+.pie {
+  border-top: 1px solid var(--linea); margin-top: 46px; padding-top: 24px;
+  font-size: 13px; color: var(--tinta-2);
+}
+.pie h3 { font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: 20px; margin: 0 0 10px; color: var(--tinta); }
+.pie p { max-width: 78ch; margin: 0 0 12px; }
+.pie ul { margin: 0 0 14px; padding-left: 18px; }
+.pie li { margin-bottom: 5px; }
+
+.aviso {
+  display: flex; gap: 10px; align-items: flex-start;
+  background: var(--sup-2); border: 1px solid var(--linea); border-left: 3px solid var(--s4);
+  border-radius: 8px; padding: 10px 14px; font-size: 13px; color: var(--tinta-2);
+  margin-bottom: 18px;
+}
+
+@media (max-width: 900px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .r3, .r2, .mapa-fila { grid-template-columns: minmax(0, 1fr); }
+  .rejilla-tipos { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 560px) {
+  .envoltura { padding: 0 14px 56px; }
+  .controles-caja { padding: 10px 14px; gap: 8px 14px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .fila-b { grid-template-columns: minmax(72px, 38%) 1fr auto; font-size: 12.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+
+<div class="envoltura">
+  <header class="cabecera">
+    <div class="marca">Medicina Legal · 2015 – junio 2026 · Colombia y Bogotá</div>
+    <h1>Las violencias que viven <em>las juventudes</em></h1>
+    <p class="entrada">
+      Todos los casos peritados por el Instituto Nacional de Medicina Legal y Ciencias Forenses,
+      abiertos por edad, sexo, territorio y año — con atención especial a las personas entre 14 y 28
+      años, a los departamentos del país y a las veinte localidades de Bogotá.
+    </p>
+    <div class="credito">
+      <span><b>Fuente</b> INMLCF · DANE · Secretaría Distrital de Planeación</span>
+      <span><b>Cobertura</b> 2015 – junio de 2026</span>
+      <span id="pie-generado"></span>
+    </div>
+  </header>
+</div>
+
+<div class="controles">
+  <div class="controles-caja">
+    <button class="chip destacado" id="btn-joven" aria-pressed="false">Solo juventudes (14–28)</button>
+    <div class="grupo" id="g-medida"><span class="etiqueta">Medida</span></div>
+    <div class="grupo">
+      <span class="etiqueta">Años</span>
+      <select id="sel-desde" aria-label="Año inicial"></select>
+      <span style="color:var(--tenue)">–</span>
+      <select id="sel-hasta" aria-label="Año final"></select>
+    </div>
+    <button class="enlace" id="btn-filtros" aria-expanded="false">Más filtros</button>
+    <button class="enlace" id="btn-reset">Restablecer todo</button>
+  </div>
+  <div class="controles-caja plegable">
+    <div class="grupo">
+      <span class="etiqueta">Territorio</span>
+      <select id="sel-dpto" aria-label="Departamento"></select>
+      <select id="sel-mpio" aria-label="Municipio o localidad"></select>
+    </div>
+    <div class="grupo" id="g-sexo">
+      <span class="etiqueta">Sexo</span>
+    </div>
+  </div>
+  <div class="controles-caja plegable">
+    <div class="grupo" id="g-tipo"><span class="etiqueta">Tipo de violencia</span></div>
+  </div>
+  <div class="controles-caja plegable">
+    <div class="grupo" id="g-edad-preset"><span class="etiqueta">Rango de edad</span></div>
+  </div>
+  <div class="controles-caja plegable">
+    <div class="grupo" id="g-edad"><span class="etiqueta">Tramos exactos del INMLCF</span></div>
+  </div>
+</div>
+
+<div class="envoltura">
+
+  <div class="aviso" style="border-left-color:var(--acento)">
+    <span aria-hidden="true">◔</span>
+    <span><b>Cómo se usa.</b> Los botones de arriba filtran <em>todo</em> el tablero a la vez.
+    Cada grupo de filtros trae «Todos» y «Ninguno» para marcar o desmarcar categorías de un golpe, y
+    los tramos de edad se pueden combinar libremente para armar el rango que necesite (por ejemplo 14
+    a 34). Con los desplegables de territorio puede concentrar todo el tablero en un departamento, un
+    municipio o una localidad de Bogotá. «Restablecer todo» vuelve al estado inicial.</span>
+  </div>
+
+  <div class="aviso" id="aviso-vacio" style="display:none; border-left-color:var(--s2)">
+    <span aria-hidden="true">◍</span>
+    <span><b>No hay nada seleccionado.</b> Ha desmarcado todas las categorías de algún filtro
+    (tipo de violencia, sexo o edad). Vuelva a marcar al menos una, o use «Todos» en ese grupo.</span>
+  </div>
+
+  <div class="aviso" id="aviso-territorio" style="display:none; border-left-color:var(--s3)">
+    <span aria-hidden="true">◎</span>
+    <span></span>
+  </div>
+
+  <div class="aviso" id="aviso-prelim">
+    <span aria-hidden="true">◒</span>
+    <span><b>Lea con cuidado los años 2025 y 2026.</b> Son cifras preliminares: los casos de 2026
+    solo llegan hasta junio, así que su barra siempre se verá más baja aunque la violencia no haya bajado.</span>
+  </div>
+
+  <section id="glosario">
+    <div class="rotulo">Punto de partida</div>
+    <h2>Qué mide cada tipo de violencia</h2>
+    <p class="bajada" id="txt-general"></p>
+    <div class="rejilla r3" id="g-glosario"></div>
+  </section>
+
+  <section id="resumen">
+    <div class="rotulo">Panorama</div>
+    <h2>Lo esencial de la selección</h2>
+    <p class="bajada" id="txt-seleccion"></p>
+    <div class="kpis" id="kpis"></div>
+    <div class="titulo-t" style="margin:26px 0 2px">
+      <h3>Cada violencia por separado</h3>
+      <span class="nota" style="margin:0">Evolución dentro del rango de años elegido</span>
+    </div>
+    <div class="rejilla-tipos" id="g-tipos"></div>
+  </section>
+
+  <section id="tendencia">
+    <div class="rotulo">Año a año</div>
+    <h2>Cómo se ha movido cada violencia</h2>
+    <p class="bajada">Cada línea es un tipo de violencia. Pase el cursor por el gráfico para ver las cifras de un año concreto.</p>
+    <div class="tarjeta">
+      <div class="titulo-t">
+        <h3 id="tit-tendencia">Casos por año</h3>
+        <button class="enlace" data-tabla="tendencia">Ver tabla</button>
+      </div>
+      <p class="nota" id="nota-tendencia"></p>
+      <div id="g-tendencia" class="desplaza"></div>
+      <div class="leyenda" id="leyenda-tendencia"></div>
+    </div>
+
+    <div class="rejilla r2" style="margin-top:16px">
+      <div class="tarjeta">
+        <div class="titulo-t">
+          <h3 id="tit-linea-edad">Por grupo de edad</h3>
+          <button class="enlace" data-tabla="linea-edad">Ver tabla</button>
+        </div>
+        <p class="nota">Señale una línea para ver de qué grupo se trata.</p>
+        <div id="g-linea-edad" class="desplaza"></div>
+        <div class="leyenda" id="leyenda-linea-edad"></div>
+      </div>
+      <div class="tarjeta">
+        <div class="titulo-t">
+          <h3 id="tit-linea-sexo">Por sexo de la víctima</h3>
+          <button class="enlace" data-tabla="linea-sexo">Ver tabla</button>
+        </div>
+        <p class="nota">Señale una línea para ver a qué grupo corresponde.</p>
+        <div id="g-linea-sexo" class="desplaza"></div>
+        <div class="leyenda" id="leyenda-linea-sexo"></div>
+      </div>
+    </div>
+
+    <div class="tarjeta" style="margin-top:16px">
+      <div class="titulo-t">
+        <h3 id="tit-linea-terr">Los seis territorios con más casos</h3>
+        <button class="enlace" data-tabla="linea-terr">Ver tabla</button>
+      </div>
+      <p class="nota" id="nota-linea-terr"></p>
+      <div id="g-linea-terr" class="desplaza"></div>
+      <div class="leyenda" id="leyenda-linea-terr"></div>
+    </div>
+  </section>
+
+  <section id="comparador">
+    <div class="rotulo">Comparador</div>
+    <h2>Cruce libre: violencias contra grupos de edad</h2>
+    <p class="bajada">Elija las violencias y los rangos de edad que quiera enfrentar. Se dibuja una
+    línea por cada combinación: el <b>color</b> distingue el tipo de violencia y el <b>trazo</b>
+    (continuo, a rayas, punteado) distingue el rango de edad.</p>
+    <div class="tarjeta">
+      <div class="fila-ctrl">
+        <span class="etiqueta">Violencias</span>
+        <div class="grupo" id="c-tipos"></div>
+      </div>
+      <div class="fila-ctrl">
+        <span class="etiqueta">Rangos de edad</span>
+        <div class="grupo" id="c-rangos"></div>
+      </div>
+      <div class="fila-ctrl">
+        <span class="etiqueta">Añadir rango</span>
+        <div class="grupo">
+          <select id="c-desde" aria-label="Edad inicial"></select>
+          <span style="color:var(--tenue)">a</span>
+          <select id="c-hasta" aria-label="Edad final"></select>
+          <button class="chip" id="c-add">Añadir</button>
+        </div>
+      </div>
+      <div class="titulo-t" style="margin-top:14px">
+        <h3 id="tit-comparador">Comparación</h3>
+        <button class="enlace" data-tabla="comparador">Ver tabla</button>
+      </div>
+      <p class="nota" id="nota-comparador"></p>
+      <div id="g-comparador" class="desplaza"></div>
+      <div class="leyenda" id="leyenda-comparador"></div>
+    </div>
+  </section>
+
+  <section id="territorio">
+    <div class="rotulo">Territorio</div>
+    <h2 id="tit-territorio">Dónde ocurren</h2>
+    <p class="bajada" id="baj-territorio"></p>
+    <div class="rejilla mapa-fila">
+      <div class="tarjeta">
+        <div class="titulo-t"><h3 id="tit-mapa">Mapa</h3></div>
+        <p class="nota" id="nota-mapa"></p>
+        <div id="g-mapa"></div>
+        <div class="escala" id="escala-mapa"></div>
+      </div>
+      <div class="tarjeta">
+        <div class="titulo-t">
+          <h3 id="tit-ranking">Ranking</h3>
+          <button class="enlace" data-tabla="ranking">Ver tabla</button>
+        </div>
+        <p class="nota" id="nota-ranking"></p>
+        <div id="g-ranking"></div>
+      </div>
+    </div>
+    <div class="tarjeta" id="caja-detalle" style="margin-top:16px; display:none">
+      <div class="titulo-t">
+        <h3 id="tit-detalle">Detalle</h3>
+        <button class="enlace" id="btn-cerrar-detalle">Cerrar</button>
+      </div>
+      <p class="nota" id="nota-detalle"></p>
+      <div id="g-detalle"></div>
+    </div>
+  </section>
+
+  <section id="perfil">
+    <div class="rotulo">Quién</div>
+    <h2>El perfil de las víctimas</h2>
+    <p class="bajada">La pirámide muestra a qué edades golpea más la violencia seleccionada, separando hombres y mujeres. La franja de juventud aparece resaltada.</p>
+    <div class="rejilla mapa-fila">
+      <div class="tarjeta">
+        <div class="titulo-t">
+          <h3>Edad y sexo de la víctima</h3>
+          <button class="enlace" data-tabla="piramide">Ver tabla</button>
+        </div>
+        <p class="nota">Cada barra es un grupo de edad. Izquierda: hombres. Derecha: mujeres.</p>
+        <div id="g-piramide"></div>
+        <div class="leyenda">
+          <span><i style="background:var(--s1)"></i>Hombres</span>
+          <span><i style="background:var(--s5)"></i>Mujeres</span>
+        </div>
+      </div>
+      <div class="rejilla">
+        <div class="tarjeta">
+          <div class="titulo-t"><h3>Nivel educativo alcanzado</h3></div>
+          <p class="nota">Escolaridad registrada en el peritaje.</p>
+          <div id="g-escolaridad"></div>
+        </div>
+        <div class="tarjeta">
+          <div class="titulo-t"><h3>Pertenencia étnica</h3></div>
+          <p class="nota">Autorreconocimiento registrado en el peritaje.</p>
+          <div id="g-etnia"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cuando">
+    <div class="rotulo">Cuándo</div>
+    <h2>El calendario y el reloj de la violencia</h2>
+    <p class="bajada">Los datos forenses no traen la fecha exacta, pero sí el día de la semana y la franja horaria. El cruce revela patrones muy marcados.</p>
+    <div class="tarjeta">
+      <div class="titulo-t">
+        <h3>Día de la semana y hora del hecho</h3>
+        <button class="enlace" data-tabla="reloj">Ver tabla</button>
+      </div>
+      <p class="nota" id="nota-reloj"></p>
+      <div id="g-reloj" class="desplaza"></div>
+      <div class="escala" id="escala-reloj"></div>
+    </div>
+    <div class="tarjeta" style="margin-top:16px">
+      <div class="titulo-t"><h3>Mes del hecho</h3></div>
+      <p class="nota" id="nota-mes"></p>
+      <div id="g-mes"></div>
+    </div>
+  </section>
+
+  <section id="circunstancias">
+    <div class="rotulo">Cómo y quién</div>
+    <h2>Mecanismos, agresores y escenarios</h2>
+    <p class="bajada">Qué se usó para agredir, quién fue señalado como presunto agresor y en qué lugar ocurrió el hecho.</p>
+    <div class="rejilla r2">
+      <div class="tarjeta">
+        <div class="titulo-t"><h3>Mecanismo de la agresión</h3></div>
+        <p class="nota">Elemento o medio con el que se causó la lesión.</p>
+        <div id="g-mecanismo"></div>
+      </div>
+      <div class="tarjeta">
+        <div class="titulo-t"><h3>Presunto agresor</h3></div>
+        <p class="nota">Relación de la persona señalada con la víctima.</p>
+        <div id="g-agresor"></div>
+      </div>
+      <div class="tarjeta">
+        <div class="titulo-t"><h3>Escenario del hecho</h3></div>
+        <p class="nota">Lugar donde ocurrió la agresión.</p>
+        <div id="g-escenario"></div>
+      </div>
+      <div class="tarjeta">
+        <div class="titulo-t"><h3>Circunstancia</h3></div>
+        <p class="nota">Contexto en el que se produjo el hecho.</p>
+        <div id="g-circunstancia"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <h3>Cómo leer estos datos</h3>
+    <p>
+      Cada caso de este tablero es un peritaje del Instituto Nacional de Medicina Legal y Ciencias
+      Forenses: una persona que fue examinada por una lesión o una muerte violenta. No es lo mismo
+      que una denuncia ante la policía ni que el total real de hechos ocurridos, porque muchas
+      agresiones nunca llegan a un peritaje forense. Las cifras miden lo que el sistema forense
+      alcanzó a registrar.
+    </p>
+    <ul>
+      <li><b>“Sin información”</b> no es un error: es lo que quedó sin registrar en el peritaje. En
+      algunas variables es una porción grande y por eso aparece siempre a la vista, nunca repartida
+      entre las demás categorías.</li>
+      <li><b>No hay fecha exacta.</b> Los microdatos publicados traen año, mes, día de la semana y
+      franja de tres horas, pero no el día del calendario. Por eso no existe una serie diaria.</li>
+      <li><b>La edad se filtra por los tramos originales del INMLCF</b> (“grupo de edad judicial”),
+      sin colapsarlos: puede combinar los que necesite. El preset «Juventud legal (14–28)» sigue el
+      Estatuto de Ciudadanía Juvenil (Ley 1622 de 2013); si busca un rango como 14 a 35, tenga en
+      cuenta que ningún tramo de la fuente cae exactamente ahí — el más cercano por abajo es 14 a 34
+      y por arriba 14 a 39, porque el peritaje agrupa esas edades como “(35 a 39)”.</li>
+      <li><b>Las tasas son casos por cada 100.000 habitantes al año</b> y su única base son las
+      proyecciones de población del DANE, del mismo sexo y del mismo rango de edad que se tenga
+      filtrado. Fuera de Bogotá el anexo departamental del DANE arranca en 2020, así que al pasar a
+      tasas el tablero recorta el periodo a 2020 en adelante y lo avisa. Para las localidades se usa
+      la desagregación que el DANE calcula para Bogotá, reescalada año a año para que las veinte
+      localidades sumen exactamente el total departamental del DANE (el desvío previo entre ambas
+      series no pasaba del 2,5 %). Al mostrar tasas se excluyen los casos sin sexo o sin edad
+      registrada, para que numerador y denominador midan lo mismo; por eso el total en tasas puede
+      no coincidir con el total en casos.</li>
+      <li><b>Bogotá por localidad.</b> Cerca de una quinta parte de los casos ocurridos en Bogotá no
+      tienen la localidad anotada; ese porcentaje se muestra en el panel y no se reparte entre las
+      veinte localidades.</li>
+      <li><b>El filtro territorial llega hasta el departamento y, dentro de Bogotá, hasta la
+      localidad</b>, y alcanza a todos los paneles salvo dos. El cruce de día × hora y el mes del
+      hecho se muestran siempre para el total nacional o para Bogotá entera: cruzarlos además por
+      territorio multiplicaría el tamaño del tablero por cuatro y dejaría de abrirse en el
+      navegador. Cuando el filtro está activo, esos dos paneles lo advierten. Si elige un municipio
+      fuera de Bogotá, los totales y las series sí se recortan a él, pero los desgloses se quedan en
+      su departamento, y el tablero también lo dice.</li>
+      <li><b>2025 y 2026 son preliminares</b> y 2026 solo cubre hasta junio.</li>
+    </ul>
+    <h3>Fuentes</h3>
+    <ul id="lista-fuentes"></ul>
+    <p style="color:var(--tenue); font-size:12.5px">
+      Tablero construido a partir de los microdatos abiertos publicados por cada entidad. Las cifras
+      se agregaron sin modificar los archivos originales.
+    </p>
+  </footer>
+</div>
+
+<div id="pista-flotante" role="status" aria-live="polite"></div>
+<div id="etiqueta-linea" aria-hidden="true"></div>
+
+<script id="datos" type="application/json">__DATOS__</script>
+<script>
+"use strict";
+/* ==========================================================================
+   1. Datos y estado
+   ========================================================================== */
+const D = JSON.parse(document.getElementById("datos").textContent);
+const ANIOS = D.dims.anios;
+const TIPOS = D.dims.tipo;
+const SEXOS = D.dims.sexo;
+const GRUPOS = D.dims.edad;          // todos los tramos del INMLCF, sin colapsar
+const TERR = D.territorios;          // {claves, cats, dpto, esLoc}
+const BOGOTA = "11";
+const COLOR_TIPO = ["--s1", "--s2", "--s3", "--s4", "--s5", "--s6"];
+const RAMPA = ["--r0", "--r1", "--r2", "--r3", "--r4", "--r5", "--r6", "--r7"];
+const A2020 = ANIOS.indexOf(2020);
+const NA = ANIOS.length;
+
+const MESES = ["", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio",
+               "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+const DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+const HORAS = ["00:00 a 02:59", "03:00 a 05:59", "06:00 a 08:59", "09:00 a 11:59",
+               "12:00 a 14:59", "15:00 a 17:59", "18:00 a 20:59", "21:00 a 23:59"];
+
+/** Qué mide cada tipo de violencia, en palabras de un lector no técnico. */
+const TIPO_DESC = {
+  "Homicidio": "Muertes causadas por otra persona de forma intencional. Cada caso es una necropsia practicada por Medicina Legal.",
+  "Suicidio": "Muertes autoinfligidas de forma intencional, según el dictamen forense sobre la manera de muerte.",
+  "Violencia interpersonal": "Lesiones no fatales causadas por alguien que no es pareja ni familiar: riñas, atracos, intolerancia entre conocidos o desconocidos.",
+  "Violencia intrafamiliar": "Lesiones no fatales entre miembros de una misma familia distintos de la pareja: contra niñas y niños, contra personas mayores y entre otros familiares.",
+  "Violencia de pareja": "Lesiones no fatales causadas por la pareja o la expareja de la víctima.",
+  "Violencia sexual": "Exámenes medicolegales practicados por un presunto delito sexual denunciado o remitido a Medicina Legal.",
+};
+
+/* --- Tramos de edad ------------------------------------------------------- */
+/** Límites [inferior, superior] de un tramo tipo "(14 a 17)" o "(80 y mas)". */
+function limitesTramo(etq) {
+  if (/^\(\d+ y m/.test(etq)) { const n = +etq.match(/\d+/)[0]; return [n, 200]; }
+  const m = etq.match(/(\d+)\D+(\d+)/);
+  return m ? [+m[1], +m[2]] : null;
+}
+/** Índices de GRUPOS cuyo tramo cae ENTERO dentro de [a, b]. */
+function indicesEnRango(a, b) {
+  const out = [];
+  GRUPOS.forEach((g, i) => { const l = limitesTramo(g); if (l && l[0] >= a && l[1] <= b) out.push(i); });
+  return out;
+}
+/** "(14 a 17)" -> "14–17" · "(80 y mas)" -> "80+" */
+function etiquetaTramo(g) {
+  if (g === "Sin información") return "Sin dato";
+  if (/^\(\d+ y m/.test(g)) return g.match(/\d+/)[0] + "+";
+  const m = g.match(/(\d+)\D+(\d+)/);
+  return m ? `${m[1]}–${m[2]}` : g;
+}
+const IDX_JOVEN = indicesEnRango(14, 28);        // Ley 1622 de 2013
+const N_EDAD_POB = GRUPOS.length - 1;            // tramos con población de referencia
+const PRESETS_EDAD = [
+  ["Niñez y adolescencia (0–17)", indicesEnRango(0, 17)],
+  ["Juventud legal (14–28)", IDX_JOVEN],
+  ["Juventud ampliada (14–34)", indicesEnRango(14, 34)],
+  ["Adultez (29–59)", indicesEnRango(29, 59)],
+  ["Personas mayores (60+)", indicesEnRango(60, 200)],
+  ["Todas las edades", GRUPOS.map((_, i) => i)],
+];
+
+const S = {
+  tipos: new Set(TIPOS.map((_, i) => i)),
+  sexos: new Set([0, 1, 2]),
+  grupos: new Set(GRUPOS.map((_, i) => i)),
+  a0: 0, a1: NA - 1,
+  dpto: "",           // "" = todo el país; si no, código DANE de 2 dígitos
+  mpio: "",           // "" = todo el departamento; municipio (5 díg) o localidad
+  medida: "casos",    // "casos" | "tasa"
+  sel: null,          // territorio resaltado en el mapa
+  tablas: new Set(),
+  // Comparador: vive aparte de los filtros generales para poder enfrentar
+  // violencias y edades sin desarmar el resto del tablero.
+  cTipos: new Set([0, 2]),
+  cRangos: [[14, 17], [18, 28], [29, 34]],
+};
+
+const TRAZOS = ["none", "7 4", "2 3", "10 3 2 3", "1 4"];
+const NOMBRE_TRAZO = ["continuo", "a rayas", "punteado", "raya y punto", "de puntos finos"];
+const rotuloRango = ([a, b]) => (b >= 200 ? `${a}+ años` : `${a}–${b} años`);
+/** "Mujer" -> "Mujeres", no "Mujers". */
+const plural = (x) => (x === "Sin información" ? "Sin dato" : x === "Mujer" ? "Mujeres" : x + "s");
+
+const nf = new Intl.NumberFormat("es-CO");
+const nf1 = new Intl.NumberFormat("es-CO", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const nf2 = new Intl.NumberFormat("es-CO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const nf3 = new Intl.NumberFormat("es-CO", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const num = (v) => nf.format(Math.round(v));
+const num1 = (v) => nf1.format(v);
+/** Decimales según el tamaño: una tasa de 0,14 no puede quedar en "0,1". */
+function numTasa(v) {
+  if (!isFinite(v) || v === 0) return "0";
+  const a = Math.abs(v);
+  if (a >= 100) return nf.format(Math.round(v));
+  if (a >= 10) return nf1.format(v);
+  if (a >= 1) return nf2.format(v);
+  return nf3.format(v);
+}
+
+/* ==========================================================================
+   2. Territorio
+   El cubo está partido por territorio: cada departamento es uno y, dentro de
+   Bogotá, cada localidad es el suyo. Por eso el filtro por departamento y por
+   localidad alcanza a los paneles de desglose. Un municipio de fuera de Bogotá
+   no es un territorio del cubo: para esos se usa el cubo municipal, que
+   alimenta totales y series, y los desgloses se muestran a nivel departamental.
+   ========================================================================== */
+const esBogota = () => S.dpto === BOGOTA;
+const enBogota = () => S.dpto === BOGOTA;
+const mpioEsTerritorio = () => S.mpio !== "" && TERR.claves.indexOf(S.mpio) >= 0;
+const mpioSueltoActivo = () => S.mpio !== "" && !mpioEsTerritorio();
+
+let _terrCache = null, _terrCacheKey = " ";
+function terrPermitidos() {
+  const k = S.dpto + "|" + S.mpio;
+  if (_terrCacheKey === k) return _terrCache;
+  _terrCacheKey = k;
+  if (mpioEsTerritorio()) { _terrCache = new Set([TERR.claves.indexOf(S.mpio)]); return _terrCache; }
+  if (!S.dpto) { _terrCache = null; return null; }
+  const out = new Set();
+  TERR.dpto.forEach((cod, i) => { if (cod === S.dpto) out.add(i); });
+  _terrCache = out;
+  return out;
+}
+const pasaTerritorio = (i) => { const t = terrPermitidos(); return t === null || t.has(i); };
+
+/** Los cubos que no están partidos por territorio traen Colombia (0) y Bogotá (1). */
+const ambitoDeseado = () => (esBogota() && !mpioSueltoActivo() ? 1 : 0);
+/** ¿Hay un recorte territorial que esos cubos NO pueden respetar? */
+const territorioParcial = () =>
+  mpioSueltoActivo() || (!!S.dpto && !esBogota()) || (esBogota() && mpioEsTerritorio());
+
+function nombreDpto(cod) { return D.nombres_dpto[cod] || cod; }
+function nombreMunicipio(cod) {
+  const j = D.municipios.claves.indexOf(cod);
+  return j >= 0 ? D.municipios.cats[j] : cod;
+}
+function nombreTerritorio() {
+  if (mpioSueltoActivo()) return nombreMunicipio(S.mpio) + " (" + nombreDpto(S.dpto) + ")";
+  if (mpioEsTerritorio()) return TERR.cats[TERR.claves.indexOf(S.mpio)] + " (Bogotá)";
+  if (S.dpto) return nombreDpto(S.dpto);
+  return "todo el país";
+}
+
+/** Claves de población que corresponden al recorte territorial vigente. */
+function clavesPoblacion() {
+  if (mpioSueltoActivo()) return [];          // no hay proyección municipal
+  if (esBogota()) {
+    if (mpioEsTerritorio()) return [S.mpio.slice(2)];
+    return Object.keys(D.pob_bog);
+  }
+  if (S.dpto) return [S.dpto];
+  return Object.keys(D.pob_dpto);
+}
+
+/* ==========================================================================
+   3. Motor de consulta
+   Cada fila es [tipo, sexo, edad, eje, categoría, máscara, ...años no nulos].
+   La máscara dice qué años trae la fila; guardar los doce siempre triplicaría
+   el archivo, porque el cubo está muy partido por territorio.
+   ========================================================================== */
+function sexosEf() {
+  return S.medida === "tasa" ? new Set([...S.sexos].filter((i) => i < 2)) : S.sexos;
+}
+function gruposEf() {
+  return S.medida === "tasa" ? new Set([...S.grupos].filter((i) => i < N_EDAD_POB)) : S.grupos;
+}
+function rangoEf() {
+  // Las proyecciones departamentales del DANE arrancan en 2020.
+  const a0 = (S.medida === "tasa" && !esBogota()) ? Math.max(S.a0, A2020) : S.a0;
+  return [a0, Math.max(a0, S.a1)];
+}
+
+/** Suma los años del rango [a0,a1] en una fila comprimida. */
+function sumaAnios(f, a0, a1) {
+  let mask = f[5], j = 6, s = 0;
+  for (let y = 0; y < NA && mask; y++) {
+    if (mask & 1) { if (y >= a0 && y <= a1) s += f[j]; j++; }
+    mask >>>= 1;
+  }
+  return s;
+}
+/** Vuelca la fila comprimida sobre un arreglo de doce posiciones. */
+function volcarAnios(f, destino) {
+  let mask = f[5], j = 6;
+  for (let y = 0; y < NA && mask; y++) {
+    if (mask & 1) { destino[y] += f[j]; j++; }
+    mask >>>= 1;
+  }
+}
+/** ¿La fila entra en el recorte territorial vigente? */
+function pasaEje(cubo, f) {
+  return cubo.eje === "territorio" ? pasaTerritorio(f[3]) : f[3] === ambitoDeseado();
+}
+
+/** Suma por categoría del corte, aplicando todos los filtros activos. */
+function agrega(corte, opc = {}) {
+  const cubo = D.cubos[corte];
+  const tipos = opc.tipos || S.tipos;
+  const sexos = opc.sexos || sexosEf();
+  const grupos = opc.grupos || gruposEf();
+  const [a0, a1] = opc.rango || rangoEf();
+  const out = new Float64Array(cubo.cats.length);
+  for (const f of cubo.filas) {
+    if (!tipos.has(f[0]) || !sexos.has(f[1]) || !grupos.has(f[2]) || !pasaEje(cubo, f)) continue;
+    out[f[4]] += sumaAnios(f, a0, a1);
+  }
+  return out;
+}
+
+/** Serie anual completa para un corte, opcionalmente de una sola categoría. */
+function serie(corte, opc = {}) {
+  const cubo = D.cubos[corte];
+  const tipos = opc.tipos || S.tipos;
+  const sexos = opc.sexos || sexosEf();
+  const grupos = opc.grupos || gruposEf();
+  const cat = opc.cat;
+  const out = new Float64Array(NA);
+  for (const f of cubo.filas) {
+    if (!tipos.has(f[0]) || !sexos.has(f[1]) || !grupos.has(f[2]) || !pasaEje(cubo, f)) continue;
+    if (cat !== undefined && f[4] !== cat) continue;
+    volcarAnios(f, out);
+  }
+  return out;
+}
+
+/** Serie anual del cubo municipal, para cuando el recorte es un municipio. */
+function serieMunicipio(opc = {}) {
+  const tipos = opc.tipos || S.tipos;
+  const sexos = opc.sexos || sexosEf();
+  const grupos = opc.grupos || gruposEf();
+  const idx = D.municipios.claves.indexOf(S.mpio);
+  const out = new Float64Array(NA);
+  if (idx < 0) return out;
+  for (const f of D.municipios.filas) {
+    if (f[4] !== idx || !tipos.has(f[0]) || !sexos.has(f[1]) || !grupos.has(f[2])) continue;
+    volcarAnios(f, out);
+  }
+  return out;
+}
+
+/** La serie del total, usando el cubo municipal cuando toca. */
+function serieTotalActual(opc = {}) {
+  return mpioSueltoActivo() ? serieMunicipio(opc) : serie("total", opc);
+}
+function totalActual(opc = {}) {
+  const [a0, a1] = opc.rango || rangoEf();
+  const s = serieTotalActual(opc);
+  let t = 0;
+  for (let y = a0; y <= a1; y++) t += s[y];
+  return t;
+}
+
+/** Población-año del denominador para una clave territorial. */
+function poblacion(clave) {
+  const tabla = D.pob_bog[clave] || D.pob_dpto[clave];
+  if (!tabla) return 0;
+  const [a0, a1] = rangoEf();
+  let t = 0;
+  for (const sx of sexosEf()) {
+    if (sx > 1) continue;
+    for (const g of gruposEf()) {
+      if (g >= N_EDAD_POB) continue;
+      for (let y = a0; y <= a1; y++) t += tabla[sx][g][y] || 0;
+    }
+  }
+  return t;
+}
+function poblacionTotal() {
+  return clavesPoblacion().reduce((a, k) => a + poblacion(k), 0);
+}
+/** Población de un territorio concreto (índice de TERR). */
+function poblacionTerritorio(i) {
+  return poblacion(TERR.esLoc[i] ? TERR.claves[i].slice(2) : TERR.claves[i]);
+}
+
+/** Factor para pasar de conteos a tasa por 100.000, o null si medimos casos. */
+function factorTasa() {
+  if (S.medida !== "tasa") return null;
+  const p = poblacionTotal();
+  return p ? 100000 / p : 0;
+}
+const hayTasa = () => S.medida === "tasa";
+/** Formatea un conteo según la medida activa. */
+function medir(v) {
+  const f = factorTasa();
+  return f === null ? num(v) : numTasa(v * f);
+}
+/** Formatea un valor que YA viene en la medida activa. No vuelve a convertirlo. */
+function fmtMedida(v) { return hayTasa() ? numTasa(v) : num(v); }
+const unidad = () => (hayTasa() ? "por 100.000 hab. al año" : "casos");
+/** Color de las barras: el del tipo cuando hay uno solo, si no un azul legible. */
+function colorBarra() {
+  return S.tipos.size === 1 ? `var(${COLOR_TIPO[[...S.tipos][0]]})` : "var(--barra)";
+}
+const seleccionVacia = () => S.tipos.size === 0 || S.sexos.size === 0 || S.grupos.size === 0;
+
+/* ==========================================================================
+   4. Utilidades de dibujo
+   ========================================================================== */
+const NS = "http://www.w3.org/2000/svg";
+function svg(w, h, clase) {
+  const s = document.createElementNS(NS, "svg");
+  s.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  s.setAttribute("width", "100%");
+  s.setAttribute("preserveAspectRatio", "xMidYMid meet");
+  if (clase) s.setAttribute("class", clase);
+  s.style.height = "auto";
+  return s;
+}
+function nodo(padre, tag, attrs) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  padre.appendChild(e);
+  return e;
+}
+function texto(padre, x, y, txt, attrs = {}) {
+  const t = nodo(padre, "text", Object.assign({
+    x, y, fill: "var(--tenue)", "font-size": 11, "font-family": "inherit",
+  }, attrs));
+  t.textContent = txt;
+  return t;
+}
+
+const pista = document.getElementById("pista-flotante");
+function mostrarPista(ev, html) {
+  pista.innerHTML = html;
+  pista.style.opacity = "1";
+  const r = pista.getBoundingClientRect();
+  let x = ev.clientX + 14, y = ev.clientY - r.height - 12;
+  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
+  if (y < 8) y = ev.clientY + 18;
+  pista.style.left = x + "px";
+  pista.style.top = y + "px";
+}
+function ocultarPista() { pista.style.opacity = "0"; }
+
+const globo = document.getElementById("etiqueta-linea");
+/** Globo que identifica la línea señalada; convive con el de la cruceta. */
+function mostrarGlobo(ev, nombre, valor, color) {
+  globo.innerHTML = `${nombre}<span class="v">${valor}</span>`;
+  globo.style.borderLeftColor = color;
+  globo.style.opacity = "1";
+  const r = globo.getBoundingClientRect();
+  const cruz = pista.style.opacity === "1" ? pista.getBoundingClientRect() : null;
+  let x = ev.clientX + 18, y = ev.clientY + 18;
+  // Se apila justo debajo del globo de la cruceta para que no se tapen
+  if (cruz) {
+    x = cruz.left;
+    y = cruz.bottom + 8;
+    if (y + r.height > innerHeight - 8) y = Math.max(8, cruz.top - r.height - 8);
+  }
+  if (x + r.width > innerWidth - 8) x = innerWidth - r.width - 8;
+  if (y + r.height > innerHeight - 8) y = innerHeight - r.height - 8;
+  globo.style.left = Math.max(8, x) + "px";
+  globo.style.top = Math.max(8, y) + "px";
+}
+function ocultarGlobo() { globo.style.opacity = "0"; }
+function conPista(el, fn) {
+  el.addEventListener("mousemove", (ev) => mostrarPista(ev, fn()));
+  el.addEventListener("mouseleave", ocultarPista);
+}
+
+/** Ordena por valor descendente y deja "Otros" y "Sin información" al final,
+    aunque se recorte la lista: ocultarlos daría una idea falsa del total. */
+function ordenar(cats, vals, tope) {
+  const residuo = (c) => /^otros?$/i.test(c.trim()) || /sin informaci/i.test(c);
+  const reales = cats.map((c, i) => i).filter((i) => vals[i] > 0 && !residuo(cats[i]))
+    .sort((a, b) => vals[b] - vals[a]);
+  const colas = cats.map((c, i) => i).filter((i) => vals[i] > 0 && residuo(cats[i]))
+    .sort((a, b) => (/sin informaci/i.test(cats[a]) ? 1 : 0) - (/sin informaci/i.test(cats[b]) ? 1 : 0));
+  return (tope ? reales.slice(0, tope) : reales).concat(colas);
+}
+
+function barras(destino, items, opc = {}) {
+  destino.innerHTML = "";
+  if (!items.length) {
+    destino.innerHTML = '<p class="nota">No hay casos con los filtros actuales.</p>';
+    return;
+  }
+  const caja = document.createElement("div");
+  caja.className = "barras";
+  const max = Math.max(1, ...items.map((d) => d.valor));
+  for (const d of items) {
+    const fila = document.createElement("div");
+    fila.className = "fila-b" + (d.activo ? " activa" : "") + (opc.alPulsar ? " pulsable" : "");
+    const pct = (d.valor / max) * 100;
+    fila.innerHTML =
+      `<span class="nom" title="${d.nombre}">${d.nombre}</span>` +
+      `<span class="pista"><span class="relleno" style="width:${pct}%;background:${d.color || colorBarra()}"></span></span>` +
+      `<span class="val">${d.texto}</span>`;
+    if (opc.alPulsar) fila.addEventListener("click", () => opc.alPulsar(d));
+    if (d.detalle) conPista(fila, () => d.detalle);
+    caja.appendChild(fila);
+  }
+  destino.appendChild(caja);
+}
+
+function tabla(destino, encabezados, filas) {
+  const cont = document.createElement("div");
+  cont.className = "desplaza";
+  cont.innerHTML =
+    '<table class="tabla-datos"><thead><tr>' +
+    encabezados.map((h, i) => `<th class="${i ? "n" : ""}">${h}</th>`).join("") +
+    "</tr></thead><tbody>" +
+    filas.map((f) => "<tr>" + f.map((c, i) => `<td class="${i ? "n" : ""}">${c}</td>`).join("") + "</tr>").join("") +
+    "</tbody></table>";
+  destino.appendChild(cont);
+}
+
+function chispa(destino, vals, color) {
+  const w = 200, h = 30, [a0, a1] = rangoEf();
+  const max = Math.max(1, ...vals.slice(a0, a1 + 1));
+  const s = svg(w, h), n = a1 - a0;
+  const px = (i) => (n ? (i / n) * (w - 2) + 1 : w / 2);
+  const py = (v) => h - 3 - (v / max) * (h - 8);
+  const pts = [];
+  for (let i = a0; i <= a1; i++) pts.push([px(i - a0), py(vals[i])]);
+  const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+  nodo(s, "path", { d: d + ` L${px(n).toFixed(1)},${h} L${px(0).toFixed(1)},${h} Z`, fill: color, opacity: .12 });
+  nodo(s, "path", { d, fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" });
+  const u = pts[pts.length - 1];
+  nodo(s, "circle", { cx: u[0], cy: u[1], r: 3, fill: color, stroke: "var(--sup)", "stroke-width": 1.5 });
+  destino.appendChild(s);
+}
+
+/* --------------------------------------------------------------------------
+   Gráfico de líneas reutilizable.
+   Cada línea lleva encima una banda invisible y ancha: al señalarla se atenúan
+   las demás y la etiqueta flotante dice de qué serie se trata.
+   -------------------------------------------------------------------------- */
+function graficoLineas(contId, leyendaId, series, opc = {}) {
+  const cont = document.getElementById(contId);
+  cont.innerHTML = "";
+  const leyenda = leyendaId ? document.getElementById(leyendaId) : null;
+  if (leyenda) leyenda.innerHTML = "";
+  const [a0, a1] = rangoEf();
+  const etiquetasX = opc.etiquetasX || ANIOS.slice(a0, a1 + 1);
+  const fmt = opc.fmt || fmtMedida;
+
+  if (!series.length) {
+    cont.innerHTML = '<p class="nota">No hay ninguna categoría seleccionada.</p>';
+    return;
+  }
+  if (opc.tabla && S.tablas.has(opc.tabla)) {
+    tabla(cont, [opc.encabezado || "Serie", ...etiquetasX],
+      series.map((s) => [s.nombre, ...s.vals.map(fmt)]));
+    return;
+  }
+
+  const w = 900, h = opc.alto || 300, mI = 60, mD = 18, mS = 16, mF = 40;
+  const s = svg(w, h);
+  s.style.minWidth = (opc.minAncho || 560) + "px";
+  const max = Math.max(1e-9, ...series.flatMap((x) => x.vals));
+  const n = etiquetasX.length - 1;
+  const px = (i) => mI + (n ? (i / n) * (w - mI - mD) : (w - mI - mD) / 2);
+  const py = (v) => h - mF - (v / max) * (h - mF - mS);
+
+  for (let k = 0; k <= 4; k++) {
+    const v = (max / 4) * k, y = py(v);
+    nodo(s, "line", { x1: mI, y1: y, x2: w - mD, y2: y, stroke: "var(--reja)", "stroke-width": 1 });
+    texto(s, mI - 9, y + 4, fmt(v), { "text-anchor": "end" });
+  }
+  for (let i = 0; i <= n; i++) {
+    if (n > 8 && i % 2 && i !== n) continue;
+    texto(s, px(i), h - mF + 20, etiquetasX[i], { "text-anchor": "middle" });
+  }
+
+  const trazos = [];
+  series.forEach((se) => {
+    const d = se.vals.map((v, i) => (i ? "L" : "M") + px(i).toFixed(1) + "," + py(v).toFixed(1)).join(" ");
+    const g = nodo(s, "g", { class: "linea-serie" });
+    const trazo = { d, fill: "none", stroke: se.color, "stroke-width": 2.2,
+                    "stroke-linejoin": "round", "stroke-linecap": "round" };
+    if (se.trazo && se.trazo !== "none") trazo["stroke-dasharray"] = se.trazo;
+    nodo(g, "path", trazo);
+    se.vals.forEach((v, i) => nodo(g, "circle", {
+      cx: px(i), cy: py(v), r: 3.2, fill: se.color, stroke: "var(--sup)", "stroke-width": 1.5,
+    }));
+    trazos.push(g);
+    if (leyenda) {
+      const et = document.createElement("span");
+      et.innerHTML = `<i style="background:${se.color}"></i>${se.nombre}`;
+      leyenda.appendChild(et);
+    }
+  });
+
+  // Cruceta: compara todas las series en un mismo año.
+  const guia = nodo(s, "line", { x1: 0, y1: mS, x2: 0, y2: h - mF, stroke: "var(--tinta-2)", "stroke-width": 1, "stroke-dasharray": "3 3", opacity: 0 });
+  const indiceDe = (ev) => {
+    const caja = s.getBoundingClientRect();
+    const rx = ((ev.clientX - caja.left) / caja.width) * w;
+    return Math.max(0, Math.min(n, n ? Math.round(((rx - mI) / (w - mI - mD)) * n) : 0));
+  };
+  const actualizarCruz = (ev) => {
+    const i = indiceDe(ev);
+    guia.setAttribute("x1", px(i)); guia.setAttribute("x2", px(i)); guia.setAttribute("opacity", 1);
+    const filas = series.map((se) => ({ se, v: se.vals[i] })).sort((a, b) => b.v - a.v)
+      .map(({ se, v }) => `<span style="color:${se.color}">■</span> ${se.nombre}: <b class="t">${fmt(v)}</b>`)
+      .join("<br>");
+    const et = etiquetasX[i];
+    mostrarPista(ev, `<b>${et}</b>${(+et >= 2025) ? " (preliminar)" : ""}<br>${filas}`);
+    return i;
+  };
+  const captura = nodo(s, "rect", { x: mI, y: mS, width: w - mI - mD, height: h - mF - mS, fill: "transparent" });
+  captura.style.cursor = "crosshair";
+  captura.addEventListener("mousemove", (ev) => { actualizarCruz(ev); ocultarGlobo(); });
+  captura.addEventListener("mouseleave", () => { guia.setAttribute("opacity", 0); ocultarPista(); ocultarGlobo(); });
+
+  // Bandas de detección por serie, ENCIMA de la cruceta: al señalar una línea
+  // aparece su nombre en un globo aparte y se sigue viendo la comparación.
+  series.forEach((se, k) => {
+    const d = se.vals.map((v, i) => (i ? "L" : "M") + px(i).toFixed(1) + "," + py(v).toFixed(1)).join(" ");
+    const cazador = nodo(s, "path", {
+      d, fill: "none", stroke: "transparent", "stroke-width": 18,
+      "stroke-linejoin": "round", "stroke-linecap": "round",
+    });
+    cazador.style.cursor = "pointer";
+    cazador.addEventListener("mouseenter", () => {
+      trazos.forEach((t, j) => t.classList.toggle("atenuada", j !== k));
+    });
+    cazador.addEventListener("mousemove", (ev) => {
+      const i = actualizarCruz(ev);
+      mostrarGlobo(ev, se.nombre, `${etiquetasX[i]}: ${fmt(se.vals[i])} ${unidad()}`, se.color);
+    });
+    cazador.addEventListener("mouseleave", () => {
+      trazos.forEach((t) => t.classList.remove("atenuada"));
+      ocultarGlobo();
+    });
+  });
+
+  cont.appendChild(s);
+}
+
+/** Recorta la serie completa al rango de años visible. */
+function recorta(vals) {
+  const [a0, a1] = rangoEf();
+  return Array.from(vals).slice(a0, a1 + 1);
+}
+/** Convierte una serie de conteos en tasas año a año, si la medida lo pide. */
+function aMedida(vals) {
+  if (!hayTasa()) return recorta(vals);
+  const [a0, a1] = rangoEf();
+  const claves = clavesPoblacion();
+  const out = [];
+  for (let y = a0; y <= a1; y++) {
+    let p = 0;
+    for (const k of claves) {
+      const t = D.pob_bog[k] || D.pob_dpto[k];
+      if (!t) continue;
+      for (const sx of sexosEf()) {
+        if (sx > 1) continue;
+        for (const g of gruposEf()) { if (g < N_EDAD_POB) p += t[sx][g][y] || 0; }
+      }
+    }
+    out.push(p ? (vals[y] / p) * 100000 : 0);
+  }
+  return out;
+}
+
+/* ==========================================================================
+   5. Controles
+   ========================================================================== */
+function chip(texto_, activo, alPulsar, color) {
+  const b = document.createElement("button");
+  b.className = "chip";
+  b.setAttribute("aria-pressed", activo ? "true" : "false");
+  b.innerHTML = (color ? `<span class="punto" style="background:${color}"></span>` : "") + texto_;
+  b.addEventListener("click", alPulsar);
+  return b;
+}
+/** Marca o desmarca una categoría. Dejar el grupo vacío es un estado válido. */
+function alternar(conjunto, i) {
+  if (conjunto.has(i)) conjunto.delete(i); else conjunto.add(i);
+}
+/** Atajos «Todos» y «Ninguno» al final de un grupo de filtros. */
+function atajos(contenedor, conjunto, total) {
+  const todos = document.createElement("button");
+  todos.className = "mini"; todos.textContent = "Todos";
+  todos.addEventListener("click", () => {
+    conjunto.clear();
+    for (let k = 0; k < total; k++) conjunto.add(k);
+    pintar();
+  });
+  const ninguno = document.createElement("button");
+  ninguno.className = "mini"; ninguno.textContent = "Ninguno";
+  ninguno.addEventListener("click", () => { conjunto.clear(); pintar(); });
+  contenedor.appendChild(todos);
+  contenedor.appendChild(ninguno);
+}
+
+function llenarMunicipios() {
+  const sel = document.getElementById("sel-mpio");
+  sel.innerHTML = "";
+  if (!S.dpto) {
+    sel.appendChild(new Option("— elija primero un departamento —", ""));
+    sel.disabled = true;
+    S.mpio = "";
+    return;
+  }
+  sel.disabled = false;
+  if (esBogota()) {
+    sel.appendChild(new Option("Todas las localidades", ""));
+    TERR.claves.forEach((cl, i) => {
+      if (TERR.esLoc[i] && TERR.dpto[i] === BOGOTA) sel.appendChild(new Option(TERR.cats[i], cl));
+    });
+  } else {
+    sel.appendChild(new Option("Todos los municipios", ""));
+    D.municipios.claves.forEach((cl, i) => {
+      if (cl.slice(0, 2) === S.dpto) sel.appendChild(new Option(D.municipios.cats[i], cl));
+    });
+  }
+  sel.value = S.mpio;
+  if (sel.value !== S.mpio) { S.mpio = ""; sel.value = ""; }
+}
+
+function construirSelectoresTerritorio() {
+  const sd = document.getElementById("sel-dpto");
+  sd.appendChild(new Option("Todo el país", ""));
+  const codigos = [...new Set(TERR.dpto)].filter((c) => D.nombres_dpto[c])
+    .sort((a, b) => nombreDpto(a).localeCompare(nombreDpto(b), "es"));
+  codigos.forEach((c) => sd.appendChild(new Option(nombreDpto(c), c)));
+  sd.addEventListener("change", () => {
+    S.dpto = sd.value; S.mpio = ""; S.sel = null;
+    llenarMunicipios(); pintar();
+  });
+  document.getElementById("sel-mpio").addEventListener("change", (ev) => {
+    S.mpio = ev.target.value; S.sel = null; pintar();
+  });
+  llenarMunicipios();
+}
+
+function construirControles() {
+  const gTipo = document.getElementById("g-tipo");
+  TIPOS.forEach((t, i) => {
+    gTipo.appendChild(chip(t, S.tipos.has(i), () => { alternar(S.tipos, i); pintar(); },
+      `var(${COLOR_TIPO[i]})`));
+  });
+  atajos(gTipo, S.tipos, TIPOS.length);
+
+  const gSexo = document.getElementById("g-sexo");
+  SEXOS.forEach((x, i) => {
+    gSexo.appendChild(chip(plural(x), S.sexos.has(i),
+      () => { alternar(S.sexos, i); pintar(); }));
+  });
+  atajos(gSexo, S.sexos, SEXOS.length);
+
+  const gPreset = document.getElementById("g-edad-preset");
+  PRESETS_EDAD.forEach(([nombre, indices]) => {
+    gPreset.appendChild(chip(nombre, false, () => { S.grupos = new Set(indices); pintar(); }));
+  });
+
+  const gEdad = document.getElementById("g-edad");
+  GRUPOS.forEach((g, i) => {
+    gEdad.appendChild(chip(etiquetaTramo(g), S.grupos.has(i),
+      () => { alternar(S.grupos, i); pintar(); }));
+  });
+  atajos(gEdad, S.grupos, GRUPOS.length);
+
+  construirSelectoresTerritorio();
+
+  const gMed = document.getElementById("g-medida");
+  [["casos", "Casos"], ["tasa", "Tasa ×100.000"]].forEach(([v, n]) => {
+    gMed.appendChild(chip(n, S.medida === v, () => { S.medida = v; pintar(); }));
+  });
+
+  const d = document.getElementById("sel-desde"), h = document.getElementById("sel-hasta");
+  ANIOS.forEach((a, i) => { d.appendChild(new Option(a, i)); h.appendChild(new Option(a, i)); });
+  d.value = S.a0; h.value = S.a1;
+  d.addEventListener("change", () => { S.a0 = +d.value; if (S.a1 < S.a0) { S.a1 = S.a0; h.value = S.a1; } pintar(); });
+  h.addEventListener("change", () => { S.a1 = +h.value; if (S.a1 < S.a0) { S.a0 = S.a1; d.value = S.a0; } pintar(); });
+
+  document.getElementById("btn-joven").addEventListener("click", () => {
+    const soloJoven = S.grupos.size === IDX_JOVEN.length && IDX_JOVEN.every((i) => S.grupos.has(i));
+    S.grupos = new Set(soloJoven ? GRUPOS.map((_, i) => i) : IDX_JOVEN);
+    pintar();
+  });
+
+  document.getElementById("btn-reset").addEventListener("click", () => {
+    S.tipos = new Set(TIPOS.map((_, i) => i));
+    S.sexos = new Set([0, 1, 2]);
+    S.grupos = new Set(GRUPOS.map((_, i) => i));
+    S.a0 = 0; S.a1 = NA - 1; S.dpto = ""; S.mpio = ""; S.medida = "casos"; S.sel = null;
+    d.value = 0; h.value = NA - 1;
+    document.getElementById("sel-dpto").value = "";
+    llenarMunicipios();
+    pintar();
+  });
+
+  const btnFiltros = document.getElementById("btn-filtros");
+  btnFiltros.addEventListener("click", () => {
+    const abierto = document.body.classList.toggle("filtros-abiertos");
+    btnFiltros.setAttribute("aria-expanded", abierto ? "true" : "false");
+    btnFiltros.textContent = abierto ? "Ocultar filtros" : "Más filtros";
+  });
+
+  document.getElementById("btn-cerrar-detalle").addEventListener("click", () => { S.sel = null; pintar(); });
+
+  document.querySelectorAll("[data-tabla]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const k = b.dataset.tabla;
+      if (S.tablas.has(k)) S.tablas.delete(k); else S.tablas.add(k);
+      b.textContent = S.tablas.has(k) ? "Ver gráfico" : "Ver tabla";
+      pintar();
+    });
+  });
+}
+
+function refrescarControles() {
+  const pon = (cont, activos) => {
+    [...cont.querySelectorAll(".chip")].forEach((b, i) => b.setAttribute("aria-pressed", activos(i) ? "true" : "false"));
+  };
+  pon(document.getElementById("g-tipo"), (i) => S.tipos.has(i));
+  pon(document.getElementById("g-sexo"), (i) => S.sexos.has(i));
+  pon(document.getElementById("g-edad"), (i) => S.grupos.has(i));
+  pon(document.getElementById("g-medida"), (i) => (i === 0) === (S.medida === "casos"));
+  [...document.querySelectorAll("#g-edad-preset .chip")].forEach((b, k) => {
+    const indices = PRESETS_EDAD[k][1];
+    const activo = S.grupos.size === indices.length && indices.every((i) => S.grupos.has(i));
+    b.setAttribute("aria-pressed", activo ? "true" : "false");
+  });
+  const soloJoven = S.grupos.size === IDX_JOVEN.length && IDX_JOVEN.every((i) => S.grupos.has(i));
+  document.getElementById("btn-joven").setAttribute("aria-pressed", soloJoven ? "true" : "false");
+  document.getElementById("sel-desde").value = S.a0;
+  document.getElementById("sel-hasta").value = S.a1;
+  document.getElementById("sel-dpto").value = S.dpto;
+  const sm = document.getElementById("sel-mpio");
+  if (sm.value !== S.mpio) sm.value = S.mpio;
+}
+
+/* ==========================================================================
+   6. Paneles
+   ========================================================================== */
+function panelGlosario() {
+  const cont = document.getElementById("g-glosario");
+  cont.innerHTML = "";
+  const totales = TIPOS.map((_, i) => {
+    let t = 0;
+    for (const f of D.cubos.total.filas) {
+      if (f[0] !== i) continue;
+      t += sumaAnios(f, 0, NA - 1);
+    }
+    return t;
+  });
+  const gran = totales.reduce((a, b) => a + b, 0);
+
+  const orden = TIPOS.map((_, i) => i).sort((a, b) => totales[b] - totales[a]);
+  const trozos = orden.map((i) => `${num(totales[i])} de ${TIPOS[i].toLowerCase()}`);
+  document.getElementById("txt-general").innerHTML =
+    `Entre 2015 y junio de 2026 el Instituto Nacional de Medicina Legal peritó ` +
+    `<b>${num(gran)} casos</b> en todo el país: ` +
+    trozos.slice(0, -1).join(", ") + " y " + trozos[trozos.length - 1] + ". " +
+    `Las personas de 14 a 28 años concentran <b>${num1(pctJovenGlobal())} %</b> de ese total. ` +
+    `Los filtros de arriba recortan esta muestra; todo lo que sigue responde a ellos.`;
+
+  TIPOS.forEach((t, i) => {
+    const card = document.createElement("div");
+    card.className = "tarjeta glosa";
+    card.innerHTML =
+      `<span class="marca-color" style="background:var(${COLOR_TIPO[i]})"></span>` +
+      `<div><h3>${t}</h3><p>${TIPO_DESC[t] || ""}</p>` +
+      `<p style="margin-top:6px"><span class="cifra">${num(totales[i])}</span> casos ` +
+      `<span style="color:var(--tenue)">· ${num1((totales[i] / Math.max(1, gran)) * 100)} % del total</span></p></div>`;
+    cont.appendChild(card);
+  });
+}
+
+function pctJovenGlobal() {
+  let jov = 0, tod = 0;
+  for (const f of D.cubos.total.filas) {
+    const n = sumaAnios(f, 0, NA - 1);
+    tod += n;
+    if (IDX_JOVEN.includes(f[2])) jov += n;
+  }
+  return tod ? (jov / tod) * 100 : 0;
+}
+
+function panelKPIs() {
+  const cont = document.getElementById("kpis");
+  cont.innerHTML = "";
+  const [a0, a1] = rangoEf();
+  const totalSel = totalActual();
+  const serieTotal = serieTotalActual();
+
+  const todasEdades = new Set(GRUPOS.map((_, i) => i));
+  const conTodas = totalActual({ grupos: todasEdades });
+  const jovenes = totalActual({ grupos: new Set(IDX_JOVEN) });
+  const mujeres = totalActual({ sexos: new Set([1]) });
+  const hombres = totalActual({ sexos: new Set([0]) });
+
+  const destacado = destacadoTerritorial(agregaPorTerritorio());
+
+  const vMec = agrega("mecanismo");
+  const iMec = ordenar(D.cubos.mecanismo.cats, vMec, 1)[0];
+
+  const pobla = poblacionTotal();
+  const tasa = pobla ? (totalSel / pobla) * 100000 : 0;
+
+  const tarjetas = [
+    {
+      tit: hayTasa() ? "Tasa por 100.000 habitantes" : "Casos en la selección",
+      val: hayTasa() ? (pobla ? fmtMedida(tasa) : "—") : num(totalSel),
+      sub: hayTasa()
+        ? (pobla ? `${num(totalSel)} casos · ${ANIOS[a0]}–${ANIOS[a1]}` : "sin población de referencia")
+        : `${ANIOS[a0]}–${ANIOS[a1]} · ${nombreTerritorio()}`,
+      serie: serieTotal, color: "var(--s1)",
+    },
+    {
+      tit: "Son personas de 14 a 28 años",
+      val: conTodas ? num1((jovenes / conTodas) * 100) + " %" : "—",
+      sub: `${num(jovenes)} casos de juventudes`,
+      serie: serieTotalActual({ grupos: new Set(IDX_JOVEN) }), color: "var(--s3)",
+    },
+    {
+      tit: "Víctimas mujeres",
+      val: (mujeres + hombres) ? num1((mujeres / (mujeres + hombres)) * 100) + " %" : "—",
+      sub: `${num(mujeres)} mujeres · ${num(hombres)} hombres`,
+      serie: serieTotalActual({ sexos: new Set([1]) }), color: "var(--s5)",
+    },
+    {
+      tit: destacado ? destacado.titulo : "Territorio destacado",
+      val: destacado ? destacado.nombre : "—",
+      sub: destacado
+        ? (destacado.tasa !== null
+            ? `${fmtMedida(destacado.tasa)} por 100.000 al año · ${num(destacado.casos)} casos`
+            : `${num(destacado.casos)} casos · ${num1((destacado.casos / Math.max(1, totalSel)) * 100)} % del total`)
+        : "",
+      serie: destacado ? destacado.serie : new Float64Array(NA),
+      color: "var(--s2)", chico: true,
+    },
+    {
+      tit: "Mecanismo más frecuente",
+      val: iMec !== undefined ? D.cubos.mecanismo.cats[iMec] : "—",
+      sub: iMec !== undefined ? `${num(vMec[iMec])} casos · ${num1((vMec[iMec] / Math.max(1, totalSel)) * 100)} % del total` : "",
+      serie: iMec !== undefined ? serie("mecanismo", { cat: iMec }) : new Float64Array(NA),
+      color: "var(--s4)", chico: true,
+    },
+  ];
+
+  for (const t of tarjetas) {
+    const dv = document.createElement("div");
+    dv.className = "kpi";
+    dv.innerHTML = `<div class="k-tit">${t.tit}</div>` +
+      `<div class="k-val" style="${t.chico ? "font-size:19px" : ""}">${t.val}</div>` +
+      `<div class="k-sub">${t.sub}</div>`;
+    cont.appendChild(dv);
+    chispa(dv, t.serie, t.color);
+  }
+
+  const nJov = S.grupos.size === IDX_JOVEN.length && IDX_JOVEN.every((i) => S.grupos.has(i));
+  const edades = S.grupos.size === GRUPOS.length ? "todas las edades"
+    : (nJov ? "personas de 14 a 28 años"
+            : [...S.grupos].sort((a, b) => a - b).map((i) => etiquetaTramo(GRUPOS[i])).join(", ") + " años");
+  document.getElementById("txt-seleccion").textContent =
+    `${S.tipos.size === TIPOS.length ? "Todos los tipos de violencia" : [...S.tipos].sort().map((i) => TIPOS[i]).join(", ")} · ` +
+    `${edades} · ${ANIOS[a0]} a ${ANIOS[a1]} · ${nombreTerritorio()}.`;
+}
+
+/** Serie anual de un municipio por su índice en el cubo municipal. */
+function serieMunicipioIdx(idx) {
+  const out = new Float64Array(NA);
+  for (const f of D.municipios.filas) {
+    if (f[4] !== idx || !S.tipos.has(f[0]) || !sexosEf().has(f[1]) || !gruposEf().has(f[2])) continue;
+    volcarAnios(f, out);
+  }
+  return out;
+}
+
+/** El territorio destacado, al nivel que corresponde al recorte vigente:
+    departamentos si miramos el país, localidades dentro de Bogotá y
+    municipios dentro de cualquier otro departamento. */
+function destacadoTerritorial(vT) {
+  if (S.dpto && !enBogota()) {
+    const [a0, a1] = rangoEf();
+    const tot = new Float64Array(D.municipios.cats.length);
+    for (const f of D.municipios.filas) {
+      if (!S.tipos.has(f[0]) || !sexosEf().has(f[1]) || !gruposEf().has(f[2])) continue;
+      tot[f[4]] += sumaAnios(f, a0, a1);
+    }
+    let mej = -1;
+    D.municipios.claves.forEach((cl, i) => {
+      if (cl.slice(0, 2) !== S.dpto) return;
+      if (mej < 0 || tot[i] > tot[mej]) mej = i;
+    });
+    if (mej < 0 || !tot[mej]) return null;
+    return { titulo: "Municipio con más casos", nombre: D.municipios.cats[mej],
+             casos: tot[mej], tasa: null, serie: serieMunicipioIdx(mej) };
+  }
+  let mejor = null;
+  for (const [clave, o] of agrupaPorNivel(vT)) {
+    if (clave === "SIN" || o.nombre === "Sin información") continue;
+    const pobl = o.idx.reduce((a, i) => a + poblacionTerritorio(i), 0);
+    const val = hayTasa() ? (pobl ? (o.casos / pobl) * 100000 : 0) : o.casos;
+    if (!mejor || val > mejor.val) mejor = { o, val, pobl };
+  }
+  if (!mejor) return null;
+  return {
+    titulo: (enBogota() ? "Localidad" : "Departamento") +
+            (hayTasa() ? " con la tasa más alta" : " con más casos"),
+    nombre: mejor.o.nombre, casos: mejor.o.casos,
+    tasa: hayTasa() ? mejor.val : null,
+    serie: serieBrutaTerr(mejor.o.idx),
+  };
+}
+
+/** Casos por territorio con los filtros actuales, ignorando el recorte territorial. */
+function agregaPorTerritorio(opc = {}) {
+  const tipos = opc.tipos || S.tipos, sexos = opc.sexos || sexosEf(), grupos = opc.grupos || gruposEf();
+  const [a0, a1] = rangoEf();
+  const out = new Float64Array(TERR.claves.length);
+  for (const f of D.cubos.total.filas) {
+    if (!tipos.has(f[0]) || !sexos.has(f[1]) || !grupos.has(f[2])) continue;
+    out[f[3]] += sumaAnios(f, a0, a1);
+  }
+  return out;
+}
+function panelTipos() {
+  const cont = document.getElementById("g-tipos");
+  cont.innerHTML = "";
+  const sel = [...S.tipos].sort((a, b) => a - b);
+  if (!sel.length) {
+    cont.innerHTML = '<p class="nota">No hay ningún tipo de violencia seleccionado.</p>';
+    return;
+  }
+  const [a0, a1] = rangoEf();
+  for (const i of sel) {
+    const bruto = serieTotalActual({ tipos: new Set([i]) });
+    const vals = aMedida(bruto);
+    let total = 0;
+    for (let y = a0; y <= a1; y++) total += bruto[y];
+    const color = `var(${COLOR_TIPO[i]})`;
+
+    const card = document.createElement("div");
+    card.className = "tipo-card";
+    card.innerHTML = `<div class="t-val" style="color:${color}">${medir(total)}</div>` +
+      `<div class="t-sub">${unidad()} · ${ANIOS[a0]}–${ANIOS[a1]}</div>`;
+
+    // El nombre del delito va escrito dentro de la propia gráfica
+    const w = 220, h = 74, max = Math.max(1e-9, ...vals), n = vals.length - 1;
+    const s = svg(w, h);
+    const px = (k) => (n ? (k / n) * (w - 6) + 3 : w / 2);
+    const py = (v) => h - 8 - (v / max) * (h - 34);
+    const pts = vals.map((v, k) => [px(k), py(v)]);
+    const d = pts.map((p, k) => (k ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+    nodo(s, "path", { d: d + ` L${px(n).toFixed(1)},${h} L${px(0).toFixed(1)},${h} Z`, fill: color, opacity: .13 });
+    nodo(s, "path", { d, fill: "none", stroke: color, "stroke-width": 2.2, "stroke-linejoin": "round", "stroke-linecap": "round" });
+    nodo(s, "circle", { cx: pts[n][0], cy: pts[n][1], r: 3.4, fill: color, stroke: "var(--sup)", "stroke-width": 1.5 });
+    texto(s, 3, 13, TIPOS[i], { fill: "var(--tinta)", "font-size": 12.5, "font-weight": 600 });
+    texto(s, 3, h - 1, ANIOS[a0], { "font-size": 10 });
+    texto(s, w - 3, h - 1, ANIOS[a1], { "font-size": 10, "text-anchor": "end" });
+    const captura = nodo(s, "rect", { x: 0, y: 0, width: w, height: h, fill: "transparent" });
+    conPista(captura, () => {
+      const filas = vals.map((v, k) => `${ANIOS[a0 + k]}: <b class="t">${fmtMedida(v)}</b> ${unidad()}`).join("<br>");
+      return `<b style="color:${color}">■</b> <b>${TIPOS[i]}</b><br>${filas}`;
+    });
+    card.appendChild(s);
+    cont.appendChild(card);
+  }
+}
+
+function avisoAmbito(idNota, textoBase) {
+  const el = document.getElementById(idNota);
+  if (!el) return;
+  el.innerHTML = territorioParcial()
+    ? `${textoBase} <b>Este panel no se puede recortar a ${nombreTerritorio()}</b>: se muestra ` +
+      `${esBogota() ? "el conjunto de Bogotá" : "el total nacional"}.`
+    : textoBase;
+}
+
+function panelTendencia() {
+  const usaTasa = hayTasa();
+  const pobla = usaTasa ? poblacionTotal() : 0;
+  const [a0, a1] = rangoEf();
+
+  document.getElementById("tit-tendencia").textContent =
+    usaTasa ? "Tasa por 100.000 habitantes, por año" : "Casos por año";
+  document.getElementById("nota-tendencia").innerHTML =
+    usaTasa
+      ? (pobla
+          ? `Población de referencia: ${num(Math.round(pobla / Math.max(1, a1 - a0 + 1)))} personas por año` +
+            (!esBogota() && S.a0 < A2020 ? " · <b>fuera de Bogotá las tasas solo existen desde 2020</b>" : "")
+          : "<b>No hay proyección de población para este recorte</b>, así que no se pueden calcular tasas.")
+      : `Número de casos peritados por Medicina Legal en ${nombreTerritorio()}.`;
+
+  const porTipo = [...S.tipos].sort((a, b) => a - b).map((i) => ({
+    nombre: TIPOS[i], color: `var(${COLOR_TIPO[i]})`,
+    vals: aMedida(serieTotalActual({ tipos: new Set([i]) })),
+  }));
+  graficoLineas("g-tendencia", "leyenda-tendencia", porTipo,
+    { tabla: "tendencia", encabezado: "Tipo de violencia" });
+
+  // --- Por grupo de edad -------------------------------------------------
+  const rangos = [[0, 13, "0–13"], [14, 17, "14–17"], [18, 28, "18–28"],
+                  [29, 34, "29–34"], [35, 59, "35–59"], [60, 200, "60+"]];
+  const porEdad = rangos.map(([a, b, nom], k) => ({
+    nombre: nom + " años", color: `var(${COLOR_TIPO[k]})`,
+    vals: aMedida(serieTotalActual({ grupos: new Set(indicesEnRango(a, b)) })),
+  })).filter((s) => s.vals.some((v) => v > 0));
+  document.getElementById("tit-linea-edad").textContent = "Por grupo de edad" + sufijo();
+  graficoLineas("g-linea-edad", "leyenda-linea-edad", porEdad,
+    { tabla: "linea-edad", encabezado: "Grupo de edad", alto: 260, minAncho: 420 });
+
+  // --- Por sexo ----------------------------------------------------------
+  const colSexo = ["--s1", "--s5", "--tenue"];
+  const porSexo = [...S.sexos].sort((a, b) => a - b).map((i) => ({
+    nombre: plural(SEXOS[i]),
+    color: `var(${colSexo[i]})`,
+    vals: aMedida(serieTotalActual({ sexos: new Set([i]) })),
+  }));
+  document.getElementById("tit-linea-sexo").textContent = "Por sexo de la víctima" + sufijo();
+  graficoLineas("g-linea-sexo", "leyenda-linea-sexo", porSexo,
+    { tabla: "linea-sexo", encabezado: "Sexo", alto: 260, minAncho: 420 });
+
+  // --- Territorios principales -------------------------------------------
+  const vT = agregaPorTerritorio();
+  const agrupado = agrupaPorNivel(vT);
+  const top = [...agrupado.entries()].filter(([k]) => k !== "SIN")
+    .sort((a, b) => b[1].casos - a[1].casos).slice(0, 6);
+  const porTerr = top.map(([, o], k) => ({
+    nombre: o.nombre, color: `var(${COLOR_TIPO[k]})`,
+    vals: aMedidaTerr(o.idx),
+  }));
+  document.getElementById("tit-linea-terr").textContent =
+    (enBogota() ? "Las seis localidades con más casos" : "Los seis departamentos con más casos") + sufijo();
+  document.getElementById("nota-linea-terr").textContent =
+    "Se ordenan por el total del periodo elegido. Señale una línea para identificar el territorio.";
+  graficoLineas("g-linea-terr", "leyenda-linea-terr", porTerr,
+    { tabla: "linea-terr", encabezado: enBogota() ? "Localidad" : "Departamento", alto: 280 });
+}
+const sufijo = () => (hayTasa() ? " · tasa ×100.000" : "");
+
+/** Serie anual en bruto de un grupo de territorios. */
+function serieBrutaTerr(indices) {
+  const bruto = new Float64Array(NA);
+  const conjunto = new Set(indices);
+  for (const f of D.cubos.total.filas) {
+    if (!conjunto.has(f[3]) || !S.tipos.has(f[0]) || !sexosEf().has(f[1]) || !gruposEf().has(f[2])) continue;
+    volcarAnios(f, bruto);
+  }
+  return bruto;
+}
+
+/** Serie de un grupo de territorios, ya convertida a la medida activa. */
+function aMedidaTerr(indices) {
+  const bruto = serieBrutaTerr(indices);
+  const [a0, a1] = rangoEf();
+  if (!hayTasa()) return Array.from(bruto).slice(a0, a1 + 1);
+  const out = [];
+  for (let y = a0; y <= a1; y++) {
+    let p = 0;
+    for (const i of indices) {
+      const t = D.pob_bog[TERR.esLoc[i] ? TERR.claves[i].slice(2) : TERR.claves[i]] ||
+                D.pob_dpto[TERR.claves[i]];
+      if (!t) continue;
+      for (const sx of sexosEf()) {
+        if (sx > 1) continue;
+        for (const g of gruposEf()) { if (g < N_EDAD_POB) p += t[sx][g][y] || 0; }
+      }
+    }
+    out.push(p ? (bruto[y] / p) * 100000 : 0);
+  }
+  return out;
+}
+
+/** Agrupa los territorios al nivel que toca dibujar: departamentos o localidades. */
+function agrupaPorNivel(vT) {
+  const m = new Map();
+  TERR.claves.forEach((cl, i) => {
+    if (enBogota() && !TERR.esLoc[i]) return;
+    if (!enBogota() && TERR.esLoc[i] && TERR.dpto[i] !== BOGOTA) return;
+    const clave = enBogota() ? cl : (TERR.dpto[i] || "SIN");
+    const nombre = enBogota() ? TERR.cats[i] : nombreDpto(TERR.dpto[i]);
+    const o = m.get(clave) || { nombre, casos: 0, idx: [], sinDato: false };
+    o.casos += vT[i];
+    o.idx.push(i);
+    if (enBogota() && TERR.cats[i] === "Sin información") o.sinDato = true;
+    m.set(clave, o);
+  });
+  return m;
+}
+
+function tramoColor(v, max) {
+  if (!max || v <= 0) return `var(${RAMPA[0]})`;
+  const k = Math.min(RAMPA.length - 1, 1 + Math.floor((v / max) * (RAMPA.length - 1.001)));
+  return `var(${RAMPA[k]})`;
+}
+
+/** Límites disponibles para armar rangos, tomados de los propios tramos. */
+function limitesDisponibles() {
+  const inf = [], sup = [];
+  GRUPOS.forEach((g) => {
+    const l = limitesTramo(g);
+    if (!l) return;
+    inf.push(l[0]);
+    sup.push(l[1] >= 200 ? 200 : l[1]);
+  });
+  return [inf, sup];
+}
+
+function construirComparador() {
+  const gT = document.getElementById("c-tipos");
+  TIPOS.forEach((t, i) => {
+    gT.appendChild(chip(t, S.cTipos.has(i), () => { alternar(S.cTipos, i); pintar(); },
+      `var(${COLOR_TIPO[i]})`));
+  });
+
+  const [inf, sup] = limitesDisponibles();
+  const sd = document.getElementById("c-desde"), sh = document.getElementById("c-hasta");
+  inf.forEach((v) => sd.appendChild(new Option(v + " años", v)));
+  sup.forEach((v) => sh.appendChild(new Option(v >= 200 ? "80 y más" : v + " años", v)));
+  sd.value = 14; sh.value = 34;
+  document.getElementById("c-add").addEventListener("click", () => {
+    const a = +sd.value, b = +sh.value;
+    if (b < a) return;
+    if (!S.cRangos.some(([x, y]) => x === a && y === b)) S.cRangos.push([a, b]);
+    S.cRangos.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+    pintar();
+  });
+}
+
+function refrescarComparador() {
+  [...document.querySelectorAll("#c-tipos .chip")].forEach((b, i) =>
+    b.setAttribute("aria-pressed", S.cTipos.has(i) ? "true" : "false"));
+
+  const gR = document.getElementById("c-rangos");
+  gR.innerHTML = "";
+  const sugeridos = [[0, 13], [14, 17], [18, 28], [29, 34], [35, 59], [60, 200], [14, 28], [14, 34]];
+  for (const r of sugeridos) {
+    const puesto = S.cRangos.some(([a, b]) => a === r[0] && b === r[1]);
+    gR.appendChild(chip(rotuloRango(r), puesto, () => {
+      if (puesto) S.cRangos = S.cRangos.filter(([a, b]) => !(a === r[0] && b === r[1]));
+      else S.cRangos.push(r.slice());
+      S.cRangos.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+      pintar();
+    }));
+  }
+  // Los rangos hechos a mano se muestran con una x para quitarlos
+  for (const r of S.cRangos) {
+    if (sugeridos.some(([a, b]) => a === r[0] && b === r[1])) continue;
+    const b = chip(rotuloRango(r) + ' <span class="x">×</span>', true, () => {
+      S.cRangos = S.cRangos.filter((q) => q !== r);
+      pintar();
+    });
+    b.classList.add("quitar");
+    gR.appendChild(b);
+  }
+}
+
+function panelComparador() {
+  refrescarComparador();
+  const cont = document.getElementById("g-comparador");
+  const leyenda = document.getElementById("leyenda-comparador");
+  const tipos = [...S.cTipos].sort((a, b) => a - b);
+  const rangos = S.cRangos;
+
+  document.getElementById("tit-comparador").textContent = "Comparación" + sufijo();
+
+  if (!tipos.length || !rangos.length) {
+    cont.innerHTML = '<p class="nota">Elija al menos una violencia y un rango de edad.</p>';
+    leyenda.innerHTML = "";
+    document.getElementById("nota-comparador").textContent = "";
+    return;
+  }
+
+  const TOPE_LINEAS = 10;
+  const combos = [];
+  for (const t of tipos) {
+    for (let k = 0; k < rangos.length; k++) {
+      if (combos.length >= TOPE_LINEAS) break;
+      const idx = indicesEnRango(rangos[k][0], rangos[k][1]);
+      combos.push({
+        tipo: t, rango: k,
+        nombre: (tipos.length > 1 ? TIPOS[t] + " · " : "") + rotuloRango(rangos[k]),
+        // Un solo tipo: el color distingue la edad. Varios tipos: el color
+        // distingue la violencia y el trazo distingue la edad.
+        color: tipos.length === 1 ? `var(${COLOR_TIPO[k % 6]})` : `var(${COLOR_TIPO[t]})`,
+        trazo: tipos.length === 1 ? "none" : TRAZOS[k % TRAZOS.length],
+        vals: aMedida(serieTotalActual({ tipos: new Set([t]), grupos: new Set(idx) })),
+      });
+    }
+  }
+
+  const recortado = tipos.length * rangos.length > TOPE_LINEAS;
+  document.getElementById("nota-comparador").innerHTML =
+    `${combos.length} ${combos.length === 1 ? "línea" : "líneas"} · ${nombreTerritorio()} · ` +
+    `${SEXOS.filter((_, i) => S.sexos.has(i)).length === SEXOS.length ? "ambos sexos" : [...S.sexos].map((i) => SEXOS[i]).join(" y ")}` +
+    (recortado ? ` · <b>se muestran las ${TOPE_LINEAS} primeras</b>; quite alguna casilla para ver el resto` : "") +
+    (hayTasa() ? " · las tasas usan la población DANE del mismo rango de edad" : "");
+
+  graficoLineas("g-comparador", null, combos,
+    { tabla: "comparador", encabezado: "Serie", alto: 330, dash: true });
+
+  leyenda.innerHTML = "";
+  for (const c of combos) {
+    const et = document.createElement("span");
+    const estilo = c.trazo === "none"
+      ? `background:${c.color}`
+      : `background:none;border-top:3px ${c.trazo === "2 3" ? "dotted" : "dashed"} ${c.color};height:0`;
+    et.innerHTML = `<i style="${estilo}"></i>${c.nombre}`;
+    leyenda.appendChild(et);
+  }
+}
+
+function panelTerritorio() {
+  const usaTasa = hayTasa();
+  const [a0, a1] = rangoEf();
+  const esBog = enBogota();
+  const vT = agregaPorTerritorio();
+  const agrupado = agrupaPorNivel(vT);
+
+  document.getElementById("tit-territorio").textContent = esBog
+    ? "Bogotá, localidad por localidad" : "Dónde ocurren, departamento por departamento";
+  document.getElementById("baj-territorio").textContent = esBog
+    ? "Haga clic en una localidad para ver su perfil de edades. Con la medida en tasa, las localidades se comparan por su población y no por su tamaño."
+    : "Haga clic en un departamento para ver sus municipios, o elíjalo en el desplegable de arriba para recortar todo el tablero.";
+
+  const filas = [];
+  for (const [clave, o] of agrupado) {
+    if (clave === "SIN") continue;
+    const sinDato = o.sinDato || o.nombre === "Sin información";
+    const pobl = o.idx.reduce((a, i) => a + poblacionTerritorio(i), 0);
+    filas.push({
+      clave, nombre: o.nombre, casos: o.casos, sinDato, pob: pobl,
+      valor: usaTasa ? (pobl ? (o.casos / pobl) * 100000 : 0) : o.casos,
+    });
+  }
+  const conMapa = filas.filter((f) => !f.sinDato);
+  const max = Math.max(1, ...conMapa.map((f) => f.valor));
+
+  // --- Mapa -------------------------------------------------------------
+  const geo = esBog ? D.geo.bog : D.geo.co;
+  const cont = document.getElementById("g-mapa");
+  cont.innerHTML = "";
+  document.getElementById("tit-mapa").textContent =
+    (esBog ? "Las 20 localidades" : "Los 33 departamentos") + sufijo();
+  const porClave = new Map(conMapa.map((f) => [esBog ? claveGeoALocal(f.nombre) : f.clave, f]));
+
+  if (geo && geo.paths) {
+    const s = svg(geo.w, geo.h, "mapa");
+    for (const [nombreGeo, dPath] of Object.entries(geo.paths)) {
+      const f = porClave.get(nombreGeo) || porClave.get(nombreGeo === "Candelaria" ? "La Candelaria" : nombreGeo);
+      const p = nodo(s, "path", {
+        d: dPath, fill: f ? tramoColor(f.valor, max) : "var(--linea-2)",
+        class: f && S.sel === f.clave ? "sel" : "",
+      });
+      p.addEventListener("click", () => {
+        if (!f) return;
+        if (esBog) { S.sel = S.sel === f.clave ? null : f.clave; }
+        else { S.sel = S.sel === f.clave ? null : f.clave; }
+        pintar();
+      });
+      conPista(p, () => {
+        if (!f) return `<b>${nombreGeo}</b><br>Sin casos registrados`;
+        return `<b>${f.nombre}</b><br>${num(f.casos)} casos` +
+          (usaTasa ? `<br><b class="t">${fmtMedida(f.valor)}</b> por 100.000 hab. al año` : "");
+      });
+    }
+    cont.appendChild(s);
+  }
+
+  document.getElementById("escala-mapa").innerHTML =
+    `<span>menos</span><span class="tramos">` +
+    RAMPA.slice(1).map((r) => `<i style="background:var(${r})"></i>`).join("") +
+    `</span><span>más</span><span style="margin-left:auto">${usaTasa ? "tasa ×100.000" : "casos"}</span>`;
+
+  document.getElementById("nota-mapa").innerHTML = usaTasa && !esBog && S.a0 < A2020
+    ? `Tasas calculadas con población DANE: <b>solo desde 2020</b>.`
+    : `Periodo ${ANIOS[a0]}–${ANIOS[a1]}. Haga clic para seleccionar.`;
+
+  // --- Ranking ----------------------------------------------------------
+  const rank = document.getElementById("g-ranking");
+  rank.innerHTML = "";
+  document.getElementById("tit-ranking").textContent =
+    usaTasa ? "Ranking por tasa" : "Ranking por número de casos";
+
+  const orden = filas.filter((f) => f.valor > 0 || f.casos > 0)
+    .sort((a, b) => (a.sinDato - b.sinDato) || (b.valor - a.valor) || (b.casos - a.casos))
+    .slice(0, esBog ? 21 : 16);
+  const totalSel = filas.reduce((a, f) => a + f.casos, 0);
+  const sinLoc = filas.find((f) => f.sinDato);
+  document.getElementById("nota-ranking").innerHTML = esBog && sinLoc
+    ? `<b>${num1((sinLoc.casos / Math.max(1, totalSel)) * 100)} %</b> de los casos de Bogotá no tienen la localidad registrada; se muestran aparte y no se reparten.`
+    : (esBog ? "" : "Se muestran los 16 primeros. Haga clic para ver sus municipios.");
+
+  if (S.tablas.has("ranking")) {
+    tabla(rank, [esBog ? "Localidad" : "Departamento", "Casos", usaTasa ? "Tasa ×100.000" : "% del total"],
+      orden.map((f) => [f.nombre, num(f.casos),
+        usaTasa ? fmtMedida(f.valor) : num1((f.casos / Math.max(1, totalSel)) * 100) + " %"]));
+  } else {
+    barras(rank, orden.map((f) => ({
+      nombre: f.nombre, valor: f.sinDato ? 0 : f.valor,
+      texto: usaTasa ? fmtMedida(f.valor) : num(f.casos),
+      color: f.sinDato ? "var(--tenue)" : (S.sel === f.clave ? "var(--barra-sel)" : colorBarra()),
+      activo: S.sel === f.clave,
+      detalle: `<b>${f.nombre}</b><br>${num(f.casos)} casos` +
+        (f.pob ? `<br>${num(Math.round(f.pob / Math.max(1, a1 - a0 + 1)))} habitantes de referencia` : ""),
+      clave: f.clave,
+    })), { alPulsar: (d) => { S.sel = S.sel === d.clave ? null : d.clave; pintar(); } });
+  }
+
+  panelDetalle(esBog, filas, vT);
+}
+
+/** El mapa de Bogotá usa el nombre oficial; los datos ya vienen alineados. */
+function claveGeoALocal(nombre) { return nombre; }
+
+function panelDetalle(esBog, filas, vT) {
+  const caja = document.getElementById("caja-detalle");
+  if (!S.sel) { caja.style.display = "none"; return; }
+  caja.style.display = "";
+  const f = filas.find((x) => x.clave === S.sel);
+  const nombre = f ? f.nombre : S.sel;
+  const cont = document.getElementById("g-detalle");
+  cont.innerHTML = "";
+
+  if (esBog) {
+    document.getElementById("tit-detalle").textContent = `${nombre}: perfil de edades`;
+    document.getElementById("nota-detalle").textContent =
+      "Casos ocurridos en esta localidad, repartidos por tramo de edad, con los filtros actuales.";
+    const idx = TERR.claves.indexOf(S.sel);
+    const [a0, a1] = rangoEf();
+    const porEdad = new Float64Array(GRUPOS.length);
+    for (const fl of D.cubos.total.filas) {
+      if (fl[3] !== idx || !S.tipos.has(fl[0]) || !S.sexos.has(fl[1])) continue;
+      porEdad[fl[2]] += sumaAnios(fl, a0, a1);
+    }
+    barras(cont, GRUPOS.map((g, gi) => ({
+      nombre: etiquetaTramo(g), valor: porEdad[gi], texto: num(porEdad[gi]),
+      color: IDX_JOVEN.includes(gi) ? "var(--s3)" : colorBarra(),
+    })).filter((d) => d.valor > 0));
+    return;
+  }
+
+  document.getElementById("tit-detalle").textContent = `${nombre}: municipios con más casos`;
+  document.getElementById("nota-detalle").textContent =
+    "Los municipios no tienen proyección de población en este tablero, así que se muestran en número de casos. Elija uno en el desplegable de arriba para recortar el tablero.";
+
+  const mun = D.municipios;
+  const [a0, a1] = rangoEf();
+  const tot = new Float64Array(mun.cats.length);
+  for (const fl of mun.filas) {
+    if (!S.tipos.has(fl[0]) || !S.sexos.has(fl[1]) || !S.grupos.has(fl[2])) continue;
+    tot[fl[4]] += sumaAnios(fl, a0, a1);
+  }
+  const items = mun.cats.map((n, i) => ({ n, clave: mun.claves[i], v: tot[i] }))
+    .filter((d) => d.v > 0 && d.clave.slice(0, 2) === S.sel)
+    .sort((a, b) => b.v - a.v).slice(0, 14);
+  if (!items.length) { cont.innerHTML = '<p class="nota">No hay municipios con casos en esta selección.</p>'; return; }
+  barras(cont, items.map((d) => ({
+    nombre: d.n, valor: d.v, texto: num(d.v), clave: d.clave,
+  })), { alPulsar: (d) => {
+    S.dpto = S.sel; document.getElementById("sel-dpto").value = S.dpto;
+    llenarMunicipios();
+    S.mpio = d.clave; document.getElementById("sel-mpio").value = d.clave;
+    S.sel = null; pintar();
+  } });
+}
+
+/** Casos por tramo de edad para un sexo, ignorando el filtro de edad. */
+function conteoPorEdad(sexoIdx) {
+  const out = new Float64Array(GRUPOS.length);
+  const [a0, a1] = rangoEf();
+  if (mpioSueltoActivo()) {
+    const idx = D.municipios.claves.indexOf(S.mpio);
+    for (const f of D.municipios.filas) {
+      if (f[4] !== idx || f[1] !== sexoIdx || !S.tipos.has(f[0])) continue;
+      out[f[2]] += sumaAnios(f, a0, a1);
+    }
+    return out;
+  }
+  for (const f of D.cubos.total.filas) {
+    if (f[1] !== sexoIdx || !S.tipos.has(f[0]) || !pasaTerritorio(f[3])) continue;
+    out[f[2]] += sumaAnios(f, a0, a1);
+  }
+  return out;
+}
+
+function panelPerfil() {
+  const cont = document.getElementById("g-piramide");
+  cont.innerHTML = "";
+  const H = conteoPorEdad(0), M = conteoPorEdad(1);
+  const orden = GRUPOS.map((c, i) => i)
+    .filter((i) => GRUPOS[i] !== "Sin información" && (H[i] + M[i]) > 0);
+
+  if (S.tablas.has("piramide")) {
+    tabla(cont, ["Grupo de edad", "Hombres", "Mujeres"],
+      orden.map((i) => [GRUPOS[i], num(H[i]), num(M[i])]));
+  } else if (!orden.length) {
+    cont.innerHTML = '<p class="nota">No hay casos con los filtros actuales.</p>';
+  } else {
+    const w = 460, altoFila = 17, h = orden.length * altoFila + 30, cen = w / 2, brazo = (w - 92) / 2;
+    const max = Math.max(1, ...orden.map((i) => Math.max(H[i], M[i])));
+    const s = svg(w, h);
+    orden.forEach((i, k) => {
+      const y = k * altoFila + 6;
+      const esJoven = IDX_JOVEN.includes(i);
+      const wh = (H[i] / max) * brazo, wm = (M[i] / max) * brazo;
+      const rH = nodo(s, "rect", { x: cen - 46 - wh, y, width: Math.max(wh, .5), height: altoFila - 5, rx: 3, fill: "var(--s1)", opacity: esJoven ? 1 : .45 });
+      const rM = nodo(s, "rect", { x: cen + 46, y, width: Math.max(wm, .5), height: altoFila - 5, rx: 3, fill: "var(--s5)", opacity: esJoven ? 1 : .45 });
+      texto(s, cen, y + altoFila - 7, GRUPOS[i].replace(/[()]/g, ""), {
+        "text-anchor": "middle", fill: esJoven ? "var(--tinta)" : "var(--tinta-2)",
+        "font-size": 10.5, "font-weight": esJoven ? 600 : 400,
+      });
+      conPista(rH, () => `<b>Hombres · ${GRUPOS[i]}</b><br><b class="t">${num(H[i])}</b> casos`);
+      conPista(rM, () => `<b>Mujeres · ${GRUPOS[i]}</b><br><b class="t">${num(M[i])}</b> casos`);
+    });
+    texto(s, cen - 46 - brazo, h - 6, "← hombres", { "text-anchor": "start" });
+    texto(s, cen + 46 + brazo, h - 6, "mujeres →", { "text-anchor": "end" });
+    cont.appendChild(s);
+  }
+
+  listaSimple("escolaridad", "g-escolaridad", 9);
+  listaSimple("etnia", "g-etnia", 6);
+}
+
+function listaSimple(corte, destinoId, tope) {
+  const cubo = D.cubos[corte];
+  const vals = agrega(corte);
+  const idx = ordenar(cubo.cats, vals, tope);
+  const total = vals.reduce((a, b) => a + b, 0);
+  barras(document.getElementById(destinoId), idx.map((i) => ({
+    nombre: cubo.cats[i], valor: vals[i], texto: medir(vals[i]),
+    color: /^otros?$|sin informaci/i.test(cubo.cats[i].trim()) ? "var(--tenue)" : colorBarra(),
+    detalle: `<b>${cubo.cats[i]}</b><br><b class="t">${medir(vals[i])}</b> ${unidad()} · ` +
+      `${num1((vals[i] / Math.max(1, total)) * 100)} % del total`,
+  })));
+}
+
+function panelCuando() {
+  const cont = document.getElementById("g-reloj");
+  cont.innerHTML = "";
+  const cubo = D.cubos.diahora;
+  const vals = agrega("diahora");
+  const mapa = new Map();
+  cubo.cats.forEach((c, i) => mapa.set(c, vals[i]));
+  const cel = DIAS.map((d) => HORAS.map((hh) => mapa.get(d + "|" + hh) || 0));
+  const max = Math.max(1, ...cel.flat());
+  const suma = cel.flat().reduce((a, b) => a + b, 0);
+
+  avisoAmbito("nota-reloj", "Cuanto más intenso el color, más casos. Pase el cursor por cada casilla.");
+
+  if (S.tablas.has("reloj")) {
+    tabla(cont, ["Día", ...HORAS.map((h) => h.slice(0, 5))],
+      DIAS.map((d, i) => [d, ...cel[i].map(num)]));
+  } else {
+    const mI = 84, mS = 26, cw = 96, ch = 30;
+    const w = mI + cw * HORAS.length + 10, h = mS + ch * DIAS.length + 12;
+    const s = svg(w, h);
+    s.style.minWidth = "600px";
+    HORAS.forEach((hh, j) => texto(s, mI + cw * j + cw / 2, mS - 9, hh.slice(0, 5), { "text-anchor": "middle" }));
+    DIAS.forEach((d, i) => {
+      texto(s, mI - 10, mS + ch * i + ch / 2 + 4, d, { "text-anchor": "end", fill: "var(--tinta-2)" });
+      HORAS.forEach((hh, j) => {
+        const v = cel[i][j];
+        const r = nodo(s, "rect", {
+          x: mI + cw * j + 1, y: mS + ch * i + 1, width: cw - 3, height: ch - 3, rx: 4,
+          fill: tramoColor(v, max),
+        });
+        conPista(r, () => `<b>${d}, ${hh}</b><br><b class="t">${medir(v)}</b> ${unidad()} · ` +
+          `${num1((v / Math.max(1, suma)) * 100)} % del total`);
+      });
+    });
+    cont.appendChild(s);
+  }
+  document.getElementById("escala-reloj").innerHTML =
+    `<span>menos</span><span class="tramos">` +
+    RAMPA.slice(1).map((r) => `<i style="background:var(${r})"></i>`).join("") +
+    `</span><span>más casos</span>`;
+
+  // --- Meses ------------------------------------------------------------
+  const cm = D.cubos.mes, vm = agrega("mes");
+  const porMes = [];
+  for (let m = 1; m <= 12; m++) {
+    const i = cm.cats.indexOf(String(m));
+    porMes.push({ nombre: MESES[m], valor: i >= 0 ? vm[i] : 0 });
+  }
+  const totalMes = porMes.reduce((a, d) => a + d.valor, 0);
+  avisoAmbito("nota-mes", "Suma de todos los años del rango seleccionado.");
+  barras(document.getElementById("g-mes"), porMes.map((d) => ({
+    nombre: d.nombre, valor: d.valor, texto: medir(d.valor),
+    detalle: `<b>${d.nombre}</b><br><b class="t">${medir(d.valor)}</b> ${unidad()} · ` +
+      `${num1((d.valor / Math.max(1, totalMes)) * 100)} % del año`,
+  })));
+}
+
+function panelCircunstancias() {
+  listaSimple("mecanismo", "g-mecanismo", 9);
+  listaSimple("agresor", "g-agresor", 9);
+  listaSimple("escenario", "g-escenario", 9);
+  listaSimple("circunstancia", "g-circunstancia", 9);
+}
+
+/* ==========================================================================
+   7. Ciclo de pintado
+   ========================================================================== */
+function pintar() {
+  refrescarControles();
+  const banda = document.getElementById("aviso-vacio");
+  banda.style.display = seleccionVacia() ? "" : "none";
+  const bandaTerr = document.getElementById("aviso-territorio");
+  if (mpioSueltoActivo()) {
+    bandaTerr.style.display = "";
+    bandaTerr.querySelector("span:last-child").innerHTML =
+      `<b>Está viendo ${nombreMunicipio(S.mpio)}.</b> Los totales, las series de tiempo y la ` +
+      `pirámide de edades sí se recortan a este municipio. Los desgloses de mecanismo, agresor, ` +
+      `escenario y demás solo llegan a nivel departamental, así que muestran ` +
+      `${nombreDpto(S.dpto)} completo.`;
+  } else {
+    bandaTerr.style.display = "none";
+  }
+
+  panelGlosario();
+  panelKPIs();
+  panelTipos();
+  panelTendencia();
+  panelComparador();
+  panelTerritorio();
+  panelPerfil();
+  panelCuando();
+  panelCircunstancias();
+}
+
+function pie() {
+  document.getElementById("pie-generado").innerHTML = `<b>Actualizado</b> ${D.meta.generado}`;
+  const ul = document.getElementById("lista-fuentes");
+  (D.meta.fuentes || []).forEach((f) => {
+    const li = document.createElement("li");
+    li.textContent = f;
+    ul.appendChild(li);
+  });
+}
+
+construirControles();
+construirComparador();
+pie();
+pintar();
+
+// Repintar si cambia el tema (los colores salen de variables CSS)
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", pintar);
+new MutationObserver(pintar).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+</script>

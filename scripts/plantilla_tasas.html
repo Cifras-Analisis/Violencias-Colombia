@@ -1,0 +1,1208 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Violencias en Colombia — tasas y cifras</title>
+<style>
+  /* Paleta: azul petróleo como base, con análogos (verde azulado, cian) y su
+     complementario cálido (coral, ámbar) para los acentos y las series. */
+  :root{
+    --navy:#2b3a4a; --navy2:#22303e; --navy3:#3a4c5f;
+    --azul:#227c9d; --azul2:#1b6884; --teal:#2a9d8f; --teal2:#43aa8b;
+    --coral:#e76f51; --ambar:#e9c46a; --violeta:#7b6cb0; --cian:#4cc9c0;
+    --bg:#e9ecef; --panel:#fbfbf9; --panel2:#f4f5f2; --tinta:#2b2d42;
+    --suave:#6c757d; --linea:#dde2e6;
+    --s1:#227c9d; --s2:#e76f51; --s3:#2a9d8f; --s4:#7b6cb0; --s5:#e9c46a; --s6:#b5647d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tinta);
+       font:13.5px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  .app{display:flex;min-height:100vh}
+
+  .side{width:196px;flex:0 0 196px;background:var(--navy);color:#fff;display:flex;flex-direction:column}
+  .side .logo{height:58px;background:var(--azul);display:flex;align-items:center;
+              padding:0 16px;font-weight:700;gap:9px}
+  .side h3{font-size:10px;text-transform:uppercase;letter-spacing:.1em;
+           color:#93a3b3;margin:18px 16px 7px;font-weight:600}
+  .side a{display:flex;align-items:center;gap:9px;padding:9px 16px;color:#c6d0da;
+          text-decoration:none;font-size:13px;cursor:pointer;border-left:3px solid transparent}
+  .side a:hover{background:var(--navy3);color:#fff}
+  .side a.on{background:var(--navy2);color:#fff;font-weight:600;border-left-color:var(--teal)}
+  .side a svg{flex:0 0 auto;width:15px;height:15px;opacity:.85}
+  .side .pie{margin-top:auto;padding:13px 16px;font-size:10.5px;color:#8794a3;line-height:1.5}
+
+  .main{flex:1;min-width:0;display:flex;flex-direction:column}
+  .top{background:var(--panel);border-bottom:1px solid var(--linea);
+       display:flex;align-items:center;gap:14px;padding:11px 18px;flex-wrap:wrap}
+  /* conmutador tasa / absolutas, deliberadamente grande: es la decisión que más
+     cambia la lectura del tablero */
+  .medida{display:inline-flex;border:2px solid var(--azul);border-radius:6px;overflow:hidden}
+  .medida button{border:0;background:#fff;color:var(--azul);padding:9px 18px;font:inherit;
+    font-size:13.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:7px}
+  .medida button.on{background:var(--azul);color:#fff}
+  .cont{padding:15px;display:grid;gap:13px}
+
+  .card{background:var(--panel);border-radius:6px;border:1px solid var(--linea);
+        box-shadow:0 1px 3px rgba(43,58,74,.07);overflow:hidden}
+  .card > header{background:var(--azul);color:#fff;height:41px;display:flex;align-items:center;
+                 padding:0 13px;font-size:13.5px;font-weight:600;gap:9px}
+  .card > header .ico{flex:0 0 auto;display:flex;opacity:.9}
+  .card > header .ico svg{width:15px;height:15px}
+  .card > header .tit{flex:1;text-align:center}
+  .card.teal > header{background:var(--teal)}
+  .card.coral > header{background:var(--coral)}
+  .card.gris > header{background:var(--navy3)}
+  .card .cuerpo{padding:13px 15px}
+
+  /* ---------- filtros por categoría ---------- */
+  .filtros{display:flex;flex-wrap:wrap;gap:9px;padding:11px 15px;background:var(--panel);
+           border:1px solid var(--linea);border-radius:6px}
+  .dd{position:relative}
+  .dd > button{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--panel2);
+    border:1px solid var(--linea);border-radius:5px;font:inherit;font-size:12.5px;
+    color:var(--tinta);cursor:pointer;min-width:172px;text-align:left}
+  .dd > button:hover{border-color:var(--azul)}
+  .dd.abierto > button{border-color:var(--azul);background:#fff;box-shadow:0 0 0 2px rgba(34,124,157,.13)}
+  .dd > button svg.ic{width:15px;height:15px;flex:0 0 auto;color:var(--azul)}
+  .dd > button .txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .dd > button .et{color:var(--suave);font-size:9.5px;text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+  .dd > button .vl{font-weight:600;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dd > button .cv{width:9px;height:9px;flex:0 0 auto;margin-left:auto;transition:transform .15s}
+  .dd.abierto > button .cv{transform:rotate(180deg)}
+  .panelDd{display:none;position:absolute;z-index:40;top:calc(100% + 6px);left:0;background:#fff;
+    border:1px solid var(--linea);border-radius:6px;padding:12px;
+    box-shadow:0 8px 26px rgba(35,45,60,.18);min-width:296px;max-width:410px}
+  .dd.abierto .panelDd{display:block}
+  .panelDd h4{margin:0 0 7px;font-size:10px;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--suave);font-weight:700;display:flex;align-items:center;gap:6px}
+  .panelDd h4:not(:first-child){margin-top:13px;padding-top:11px;border-top:1px solid var(--linea)}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;max-height:186px;overflow-y:auto}
+  .chip{padding:4px 10px;border:1px solid var(--linea);border-radius:14px;font-size:11.5px;
+    cursor:pointer;user-select:none;background:#fff;white-space:nowrap}
+  .chip:hover{border-color:var(--azul)}
+  .chip.on{background:var(--azul);border-color:var(--azul);color:#fff}
+  .chip.pre{background:#eef4f6;border-style:dashed;border-color:#bcd3db}
+  .chip.pre:hover{background:#dceaef;border-color:var(--teal)}
+  .fila{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .fila.sep{margin-top:9px}
+  select,input[type=text]{padding:7px 9px;border:1px solid var(--linea);border-radius:5px;
+    background:#fff;color:var(--tinta);font:inherit;font-size:12.5px;max-width:100%}
+  select:focus,input:focus{outline:2px solid rgba(34,124,157,.3);border-color:var(--azul)}
+  button.b{padding:6px 11px;border:1px solid var(--linea);border-radius:5px;background:#fff;
+    color:var(--tinta);font:inherit;font-size:12px;cursor:pointer}
+  button.b:hover{border-color:var(--azul);color:var(--azul)}
+  button.b.pri{background:var(--azul);border-color:var(--azul);color:#fff}
+  .seg{display:inline-flex;border:1px solid var(--linea);border-radius:5px;overflow:hidden}
+  .seg button{border:0;border-right:1px solid var(--linea);background:#fff;padding:6px 11px;
+    font:inherit;font-size:12px;cursor:pointer;color:var(--tinta)}
+  .seg button:last-child{border-right:0}
+  .seg button.on{background:var(--azul);color:#fff;font-weight:600}
+  /* caja destacada para elegir el territorio concreto */
+  .cajaTerr{margin-top:10px;padding:10px;border:1px solid #bcd3db;border-radius:5px;
+    background:#eef4f6}
+  .cajaTerr label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--azul);font-weight:700;margin-bottom:5px}
+  .cajaTerr select,.cajaTerr input{width:100%}
+
+  .g2{display:grid;grid-template-columns:1fr 320px;gap:13px}
+  @media(max-width:1080px){.g2{grid-template-columns:1fr}}
+  .g3{display:grid;grid-template-columns:1fr 290px;gap:13px}
+  @media(max-width:980px){.g3{grid-template-columns:1fr}}
+  #grafica svg,#mapa svg,#donut svg{display:block;width:100%;height:auto}
+  .kpis{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:11px}
+  .kpi{flex:1;min-width:118px;padding:9px 11px;border-radius:5px;background:var(--panel2);
+       border-left:3px solid var(--azul)}
+  .kpi.t2{border-left-color:var(--teal)} .kpi.t3{border-left-color:var(--coral)}
+  .kpi .v{font-size:19px;font-weight:650;line-height:1.2}
+  .kpi .k{font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--suave)}
+
+  .zona{stroke:#fff;stroke-width:.7;cursor:pointer}
+  .zona:hover{stroke:#22303e;stroke-width:1.8}
+  .zona.sel{stroke:#22303e;stroke-width:2.2}
+  .leyenda div{font-size:11.5px;display:flex;align-items:center;gap:7px;margin-bottom:3px}
+  .leyenda i{width:24px;height:12px;border-radius:2px;flex:0 0 auto}
+  .ruta{font-size:12px;color:var(--suave);margin-bottom:9px}
+  .ruta b{color:var(--azul);cursor:pointer}
+
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{padding:7px 9px;text-align:right;border-bottom:1px solid var(--linea)}
+  th:first-child,td:first-child{text-align:left}
+  th{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--suave);
+     font-weight:700;position:sticky;top:0;background:var(--panel2)}
+  tbody tr:hover{background:#eef4f6}
+  tfoot th{background:var(--panel);border-top:2px solid var(--linea)}
+  .tabla-caja{max-height:430px;overflow:auto;border:1px solid var(--linea);border-radius:5px}
+  .nota{font-size:11.5px;color:var(--suave);margin-top:8px;line-height:1.5}
+  .aviso{background:#fdf4e3;border:1px solid #ecd39a;color:#7d5a15;padding:8px 11px;
+         border-radius:5px;font-size:12px;margin-top:10px}
+  .def{font-size:12.5px;color:#4d5666}
+  .def b{display:block;margin-top:9px;font-size:12.5px;color:var(--tinta)}
+  /* notas metodológicas: deliberadamente pequeñas, son material de consulta */
+  #metodologia{font-size:10.5px;line-height:1.5;color:var(--suave);
+    columns:2;column-gap:26px}
+  #metodologia b{font-size:10.5px;color:var(--tinta);display:block;margin-top:7px}
+  @media(max-width:820px){#metodologia{columns:1}}
+
+  .series{list-style:none;margin:0;padding:0}
+  .series li{padding:8px 9px;border:1px solid var(--linea);border-radius:5px;
+    margin-bottom:6px;font-size:11.5px;background:var(--panel2)}
+  .series .cab{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:650}
+  .swatch{width:11px;height:11px;border-radius:3px;flex:0 0 auto}
+  .series .x{margin-left:auto;cursor:pointer;color:var(--suave)}
+  .series .x:hover{color:var(--coral)}
+  .series dl{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 8px}
+  .series dt{color:var(--suave);font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+  .series dd{margin:0;font-size:11.5px}
+
+  /* globo comparativo de la gráfica */
+  #globo{position:fixed;z-index:90;pointer-events:none;opacity:0;transition:opacity .08s;
+    background:rgba(29,40,52,.97);color:#fff;border-radius:6px;padding:9px 11px;font-size:11.5px;
+    box-shadow:0 6px 20px rgba(0,0,0,.3);min-width:180px}
+  #globo .gt{font-size:12.5px;font-weight:700;margin-bottom:6px;padding-bottom:5px;
+    border-bottom:1px solid rgba(255,255,255,.22)}
+  #globo .gr{display:flex;align-items:center;gap:7px;padding:2px 0;opacity:.72}
+  #globo .gr.act{opacity:1;font-weight:700}
+  #globo .gs{width:9px;height:9px;border-radius:2px;flex:0 0 auto}
+  #globo .gv{margin-left:auto;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <nav class="side">
+    <div class="logo">
+      <svg width="17" height="17" viewBox="0 0 20 20"><path d="M2 3l8 14 8-14-8 5z" fill="#fff"/></svg>
+      OBJUN
+    </div>
+    <h3>Fuentes de datos</h3>
+    <div id="navFuentes"></div>
+    <h3>Vista</h3>
+    <a data-scroll="grafica"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12l4-5 3 3 5-7"/></svg>Evolución</a>
+    <a data-scroll="mapa"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 4l5-2 4 2 5-2v10l-5 2-4-2-5 2z"/><path d="M6 2v10M10 4v10"/></svg>Mapa</a>
+    <a data-scroll="tabla"><svg viewBox="0 0 16 16" fill="currentColor"><rect y="2" width="16" height="2.4"/><rect y="6.8" width="16" height="2.4" opacity=".7"/><rect y="11.6" width="16" height="2.4" opacity=".45"/></svg>Tabla</a>
+    <div class="pie" id="piePanel"></div>
+  </nav>
+
+  <div class="main">
+    <div class="top">
+      <div class="medida" id="medida">
+        <button data-v="tasa" class="on">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13L13 3M5 4.5a1.5 1.5 0 100 .01M11 11.5a1.5 1.5 0 100 .01"/></svg>
+          Tasa × 100.000</button>
+        <button data-v="abs">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 13h3V7H2zM6.5 13h3V3h-3zM11 13h3V9h-3z"/></svg>
+          Cifras absolutas</button>
+      </div>
+      <span id="totalTop" style="margin-left:auto;font-size:12.5px;color:var(--suave)"></span>
+    </div>
+
+    <div class="cont">
+
+      <div class="filtros" id="barraFiltros">
+        <!-- PERIODO -->
+        <div class="dd" data-dd="periodo">
+          <button>
+            <svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="13" height="11.5" rx="1.5"/><path d="M1.5 6.5h13M5 1.5v3M11 1.5v3"/></svg>
+            <span class="txt"><span class="et">Periodo</span><span class="vl" id="vlPeriodo">—</span></span>
+            <svg class="cv" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" stroke="#6c757d" stroke-width="1.6" fill="none"/></svg>
+          </button>
+          <div class="panelDd">
+            <h4>Modo</h4>
+            <div class="seg" id="modoPeriodo">
+              <button data-v="anio">Un solo año</button>
+              <button data-v="rango" class="on">Rango de años</button>
+            </div>
+            <div id="cajaAnioUnico" style="display:none">
+              <h4>Año</h4>
+              <select id="anioUnico" style="width:100%"></select>
+            </div>
+            <div id="cajaRango">
+              <h4>Desde / hasta</h4>
+              <div class="fila">
+                <select id="anioDesde"></select>
+                <span style="color:var(--suave)">a</span>
+                <select id="anioHasta"></select>
+              </div>
+              <div class="fila sep">
+                <span class="chip pre" data-preset="todos">Todo el periodo</span>
+                <span class="chip pre" data-preset="ult5">Últimos 5</span>
+                <span class="chip pre" data-preset="ult10">Últimos 10</span>
+              </div>
+              <div class="fila sep">
+                <label style="font-size:12px;display:flex;align-items:center;gap:6px">
+                  <input type="checkbox" id="agrupar"> Agrupar todo el rango en un solo dato
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TIPO DE VIOLENCIA -->
+        <div class="dd" data-dd="tipo">
+          <button>
+            <svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5l6 3v4c0 3.2-2.4 5.6-6 7-3.6-1.4-6-3.8-6-7v-4z"/></svg>
+            <span class="txt"><span class="et">Tipo de violencia</span><span class="vl" id="vlTipo">Todos</span></span>
+            <svg class="cv" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" stroke="#6c757d" stroke-width="1.6" fill="none"/></svg>
+          </button>
+          <div class="panelDd"><h4>Indicadores de la fuente</h4>
+            <div class="chips" id="tipos"></div>
+            <div class="fila sep"><button class="b" data-todos="tipos">Todos</button>
+              <button class="b" data-ninguno="tipos">Ninguno</button></div></div>
+        </div>
+
+        <!-- EDAD -->
+        <div class="dd" data-dd="edad">
+          <button>
+            <svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="4.5" r="2.6"/><path d="M2.5 14c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/></svg>
+            <span class="txt"><span class="et">Edad</span><span class="vl" id="vlEdad">Todas</span></span>
+            <svg class="cv" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" stroke="#6c757d" stroke-width="1.6" fill="none"/></svg>
+          </button>
+          <div class="panelDd">
+            <h4>Rangos predefinidos</h4>
+            <div class="chips" id="presetsEdad"></div>
+            <h4>Tramos sueltos <span id="edadInfo" style="text-transform:none;font-weight:400"></span></h4>
+            <div class="chips" id="edades"></div>
+            <h4>Rango propio</h4>
+            <div class="fila">
+              <input type="text" id="nombreRango" placeholder="nombre del rango" style="flex:1">
+              <button class="b pri" id="guardarRango">Guardar</button>
+            </div>
+            <div class="chips" id="rangosPropios" style="margin-top:8px"></div>
+            <div class="nota">Guarda la selección actual con un nombre; luego «+» la agrega
+              como serie para compararla.</div>
+          </div>
+        </div>
+
+        <!-- SEXO -->
+        <div class="dd" data-dd="sexo">
+          <button>
+            <svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="9.5" r="3.6"/><path d="M9 6.8L14 2M10.6 2H14v3.4"/></svg>
+            <span class="txt"><span class="et">Sexo</span><span class="vl" id="vlSexo">Todos</span></span>
+            <svg class="cv" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" stroke="#6c757d" stroke-width="1.6" fill="none"/></svg>
+          </button>
+          <div class="panelDd"><h4>Sexo de la víctima</h4><div class="chips" id="sexos"></div></div>
+        </div>
+
+        <!-- TERRITORIO -->
+        <div class="dd" data-dd="terr">
+          <button>
+            <svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 14.5s5-4.6 5-8a5 5 0 10-10 0c0 3.4 5 8 5 8z"/><circle cx="8" cy="6.4" r="1.9"/></svg>
+            <span class="txt"><span class="et">Territorio</span><span class="vl" id="vlTerr">Colombia</span></span>
+            <svg class="cv" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" stroke="#6c757d" stroke-width="1.6" fill="none"/></svg>
+          </button>
+          <div class="panelDd">
+            <h4>Nivel territorial</h4>
+            <select id="nivel" style="width:100%"></select>
+            <div class="cajaTerr" id="cajaTerr" style="display:none">
+              <label id="etTerr">Selecciona</label>
+              <input type="text" id="buscaTerr" placeholder="escribe para buscar…" style="margin-bottom:6px">
+              <select id="terr" size="8"></select>
+              <div class="nota" style="margin-top:6px">También puedes hacer clic sobre el mapa.</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="b pri" id="addSerie" style="margin-left:auto">+ Comparar esta selección</button>
+      </div>
+
+      <div class="card gris"><header>
+          <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><path d="M8 5v4M8 10.6v.9"/></svg></span>
+          <span class="tit" id="tituloFuente">Fuente</span></header>
+        <div class="cuerpo"><div class="def" id="definicion"></div><div id="avisoFuente"></div></div>
+      </div>
+
+      <div class="g2">
+        <div class="card" id="grafica-card"><header>
+            <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6"><path d="M2 12l4-5 3 3 5-7"/></svg></span>
+            <span class="tit" id="tituloGrafica">Evolución</span></header>
+          <div class="cuerpo">
+            <div class="kpis" id="kpis"></div>
+            <div class="fila" style="margin-bottom:9px">
+              <div class="seg" id="tipoGrafica">
+                <button data-v="linea" class="on">Líneas</button>
+                <button data-v="barras">Barras</button>
+              </div>
+              <label style="font-size:12px;color:var(--suave);display:flex;align-items:center;gap:5px">
+                <input type="checkbox" id="etiquetas" checked> mostrar cifras
+              </label>
+            </div>
+            <div id="grafica"></div>
+            <div class="nota" id="notaGrafica"></div>
+          </div>
+        </div>
+
+        <div class="card teal"><header>
+            <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="M8 2v6l4 2"/></svg></span>
+            <span class="tit">Series comparadas</span></header>
+          <div class="cuerpo">
+            <div id="donut"></div>
+            <ul class="series" id="listaSeries"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card coral" id="mapa-card"><header>
+          <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.5"><path d="M1 4l5-2 4 2 5-2v10l-5 2-4-2-5 2z"/><path d="M6 2v10M10 4v10"/></svg></span>
+          <span class="tit" id="tituloMapa">Mapa</span></header>
+        <div class="cuerpo">
+          <div class="ruta" id="ruta"></div>
+          <div class="g3">
+            <div id="mapa"></div>
+            <div>
+              <div class="fila" style="margin-bottom:9px">
+                <select id="metodo" style="width:100%">
+                  <option value="jenks">Cortes naturales (Jenks)</option>
+                  <option value="cuantil">Cuantiles (iguales en n)</option>
+                  <option value="igual">Intervalos iguales</option>
+                  <option value="desv">Desviación estándar</option>
+                </select>
+              </div>
+              <div class="fila" style="margin-bottom:11px">
+                <div class="seg" id="clases">
+                  <button data-v="3">3</button><button data-v="4">4</button>
+                  <button data-v="5" class="on">5</button><button data-v="6">6</button>
+                  <button data-v="7">7</button>
+                </div>
+                <span style="font-size:11.5px;color:var(--suave)">clases</span>
+              </div>
+              <div class="leyenda" id="leyenda"></div>
+              <div class="nota" id="rankingMapa"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="tabla-card"><header>
+          <span class="ico"><svg viewBox="0 0 16 16" fill="#fff"><rect y="2" width="16" height="2.4"/><rect y="6.8" width="16" height="2.4" opacity=".7"/><rect y="11.6" width="16" height="2.4" opacity=".45"/></svg></span>
+          <span class="tit">Tabla de datos</span></header>
+        <div class="cuerpo">
+          <div class="fila" style="margin-bottom:10px">
+            <span style="font-size:11.5px;color:var(--suave)">Desglosar por</span>
+            <div class="seg" id="desglose">
+              <button data-v="anio" class="on">Año</button><button data-v="dpto">Departamento</button>
+              <button data-v="mpio">Municipio</button><button data-v="edad">Edad</button>
+              <button data-v="sexo">Sexo</button><button data-v="tipo">Tipo</button>
+            </div>
+            <button class="b" id="csv">Descargar CSV</button>
+          </div>
+          <div class="tabla-caja"><table id="tabla"></table></div>
+          <div class="nota" id="notaTabla"></div>
+        </div>
+      </div>
+
+      <div class="card gris"><header>
+          <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.5"><path d="M3 2h7l3 3v9H3z"/><path d="M6 8h5M6 11h5"/></svg></span>
+          <span class="tit">Notas metodológicas</span></header>
+        <div class="cuerpo"><div id="metodologia"></div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<div id="globo"></div>
+
+<script>
+/* Todo el tablero vive dentro de arrancar(D) para poder alimentarlo de dos formas:
+   con los datos incrustados (archivo único, sirve con doble clic) o cargándolos por
+   HTTP desde datos.json (versión web: el HTML pesa unos kilobytes y el navegador
+   descarga y cachea los datos aparte, comprimidos). */
+function arrancar(D){
+const COLORES = ['--s1','--s2','--s3','--s4','--s5','--s6'].map(v =>
+  getComputedStyle(document.documentElement).getPropertyValue(v).trim());
+
+const S = {
+  fuente:'inmlcf', tipos:new Set(), medida:'tasa',
+  modo:'rango', desde:0, hasta:0, agrupar:false,
+  edades:new Set(), sexos:new Set([0,1]),
+  nivel:'nacional', terr:'',
+  tipoGrafica:'linea', etiquetas:true, desglose:'anio',
+  metodo:'jenks', clases:5, series:[], rangos:[]
+};
+
+const ANIOS=D.anios, MPIOS=D.municipios, NM=MPIOS.length;
+const DPTO_DE=MPIOS.map(c=>c.slice(0,2));
+const NOMBRE_MPIO=D.nombres_mpio, NOMBRE_DPTO=D.nombres_dpto;
+
+const CUBO={};
+for (const f of ['inmlcf','ponal']){
+  const src=D[f]; if(!src) continue;
+  const n=src.filas.length, cols={};
+  src.campos.forEach((c,j)=>{
+    const arr=(c==='n')?new Int32Array(n):new Int16Array(n);
+    for(let i=0;i<n;i++) arr[i]=src.filas[i][j];
+    cols[c]=arr;
+  });
+  CUBO[f]={n,cols};
+}
+const POB=Int32Array.from(D.poblacion.datos);
+const pobIdx=(ai,mi,sx,ei,ar)=>(((ai*NM+mi)*2+sx)*18+ei)*2+ar;
+
+const fmt=n=>(n===null||n===undefined||!isFinite(n))?'—'
+  :n.toLocaleString('es-CO',{maximumFractionDigits:Math.abs(n)>=100?0:(Math.abs(n)>=10?1:2)});
+const fmtInt=n=>(n||0).toLocaleString('es-CO');
+const cfg=()=>D.fuentes.find(f=>f.id===S.fuente);
+const listaTipos=c=>c.cubo==='inmlcf'?D.inmlcf.tipos:(c.cubo==='ponal'?D.ponal.delitos:D.dai.delitos);
+const listaEdades=c=>c.edades==='inmlcf'?D.inmlcf.edades:(c.edades==='ponal'?D.ponal.etarios:[]);
+const mpioPasa=(mi,ft)=>!ft?true:(ft.tipo==='dpto'?DPTO_DE[mi]===ft.v:MPIOS[mi]===ft.v);
+const MAPA_PONAL={0:[0,1,2],1:[3],2:[4,5,6,7,8,9,10,11,12,13,14,15,16,17]};
+
+const PRESETS=[
+  ['Todas',null],['Primera infancia (0-4)',[0]],['Infancia (0-13)',[0,1,2]],
+  ['Niñez y adolescencia (0-17)',[0,1,2,3]],['Adolescencia (14-17)',[3]],
+  ['Juventud legal (14-28)',[3,4,5,6]],['Juventudes ampliada (14-34)',[3,4,5,6,7]],
+  ['Jóvenes adultos (18-28)',[4,5,6]],['Adultez (29-59)',[7,8,9,10,11,12]],
+  ['Persona mayor (60 y más)',[13,14,15,16,17]],
+  ['18 y más',[4,5,6,7,8,9,10,11,12,13,14,15,16,17]],
+];
+
+// ------------------------------------------------------------------ cálculo
+function calcularDai(sel){
+  const dai=D.dai, nA=sel.hasta-sel.desde+1;
+  const casos=new Float64Array(nA), pob=new Float64Array(nA);
+  const li=sel.nivel==='loc'?dai.localidades.indexOf(sel.terr):-1;
+  for(const [di,ai,lo,n] of dai.filas){
+    const k=ANIOS.indexOf(dai.anios[ai])-sel.desde;
+    if(k<0||k>=nA) continue;
+    if(sel.tipos.size&&!sel.tipos.has(di)) continue;
+    if(li>=0&&lo!==li) continue;
+    casos[k]+=n;
+  }
+  for(let k=0;k<nA;k++){
+    const ai=dai.anios.indexOf(ANIOS[sel.desde+k]);
+    if(ai<0) continue;
+    pob[k]= li>=0 ? dai.poblacion[ai][li] : dai.poblacion[ai].reduce((a,b)=>a+b,0);
+  }
+  return {casos,pob};
+}
+function tramosPoblacion(c,edades){
+  if(c.edades==='inmlcf'){
+    const e=edades.size?[...edades].filter(v=>v<18):[];
+    return e.length?e:Array.from({length:18},(_,i)=>i);
+  }
+  if(c.edades==='ponal'&&edades.size){
+    const s=new Set();
+    for(const e of edades) (MAPA_PONAL[e]||[]).forEach(v=>s.add(v));
+    if(s.size) return [...s];
+  }
+  return Array.from({length:18},(_,i)=>i);
+}
+function calcular(sel){
+  const c=D.fuentes.find(f=>f.id===sel.fuente);
+  if(c.cubo==='dai') return calcularDai(sel);
+  const cubo=CUBO[c.cubo], cols=cubo.cols, nA=sel.hasta-sel.desde+1;
+  const casos=new Float64Array(nA);
+  const ft=sel.nivel==='nacional'?null:{tipo:sel.nivel,v:sel.terr};
+  const campoTipo=c.cubo==='inmlcf'?'tipo':'delito';
+  const campoEdad=c.cubo==='inmlcf'?'edad':'etario';
+  const A=cols[campoTipo],AN=cols.anio,MP=cols.mpio,SX=cols.sexo,ED=cols[campoEdad],N=cols.n;
+  for(let i=0;i<cubo.n;i++){
+    const ai=AN[i];
+    if(ai<sel.desde||ai>sel.hasta) continue;
+    if(sel.tipos.size&&!sel.tipos.has(A[i])) continue;
+    if(sel.edades.size&&!sel.edades.has(ED[i])) continue;
+    if(sel.sexos.size&&!sel.sexos.has(SX[i])) continue;
+    if(ft&&!mpioPasa(MP[i],ft)) continue;
+    casos[ai-sel.desde]+=N[i];
+  }
+  const pob=new Float64Array(nA);
+  if(c.poblacion){
+    let sxs=[...sel.sexos].filter(v=>v<2); if(!sxs.length) sxs=[0,1];
+    const eds=tramosPoblacion(c,sel.edades);
+    for(let ai=sel.desde;ai<=sel.hasta;ai++){
+      let t=0;
+      for(let mi=0;mi<NM;mi++){
+        if(ft&&!mpioPasa(mi,ft)) continue;
+        for(const sx of sxs) for(const ei of eds){
+          t+=POB[pobIdx(ai,mi,sx,ei,0)]+POB[pobIdx(ai,mi,sx,ei,1)];
+        }
+      }
+      pob[ai-sel.desde]=t;
+    }
+  }
+  return {casos,pob};
+}
+function valores(sel){
+  const {casos,pob}=calcular(sel);
+  if(sel.agrupar){
+    const c=casos.reduce((a,b)=>a+b,0), p=pob.reduce((a,b)=>a+b,0);
+    return {etiquetas:[ANIOS[sel.desde]+'–'+ANIOS[sel.hasta]],casos:[c],pob:[p],
+            valores:[sel.medida==='tasa'?(p?c/p*1e5:null):c]};
+  }
+  const et=[],vs=[];
+  for(let i=0;i<casos.length;i++){
+    et.push(ANIOS[sel.desde+i]);
+    vs.push(sel.medida==='tasa'?(pob[i]?casos[i]/pob[i]*1e5:null):casos[i]);
+  }
+  return {etiquetas:et,casos:[...casos],pob:[...pob],valores:vs};
+}
+
+// ------------------------------------------------------------------ clasificación
+function jenks(datos,k){
+  const d=datos.slice().sort((a,b)=>a-b), n=d.length;
+  if(n<=k) return d.slice(0,-1);
+  const m1=Array.from({length:n+1},()=>new Float64Array(k+1));
+  const m2=Array.from({length:n+1},()=>new Float64Array(k+1).fill(Infinity));
+  for(let j=1;j<=k;j++){m1[1][j]=1;m2[1][j]=0;}
+  for(let l=2;l<=n;l++){
+    let s1=0,s2=0,w=0;
+    for(let m=1;m<=l;m++){
+      const i3=l-m+1,val=d[i3-1];
+      s2+=val*val;s1+=val;w++;
+      const v=s2-(s1*s1)/w,i4=i3-1;
+      if(i4!==0) for(let j=2;j<=k;j++)
+        if(m2[l][j]>=v+m2[i4][j-1]){m1[l][j]=i3;m2[l][j]=v+m2[i4][j-1];}
+    }
+    m1[l][1]=1;m2[l][1]=s2-(s1*s1)/w;
+  }
+  const cs=[];let kk=n;
+  for(let j=k;j>=2;j--){const id=m1[kk][j]-1;cs.unshift(d[id]);kk=id;}
+  return cs;
+}
+function cortes(vals,metodo,k){
+  const d=vals.filter(v=>v!==null&&isFinite(v)).sort((a,b)=>a-b);
+  if(d.length<2) return [];
+  if(metodo==='jenks') return jenks(d,Math.min(k,d.length));
+  if(metodo==='cuantil'){const c=[];for(let i=1;i<k;i++)c.push(d[Math.floor(i*d.length/k)]);return c;}
+  if(metodo==='igual'){const lo=d[0],hi=d[d.length-1],c=[];
+    for(let i=1;i<k;i++)c.push(lo+(hi-lo)*i/k);return c;}
+  const mu=d.reduce((a,b)=>a+b,0)/d.length;
+  const sd=Math.sqrt(d.reduce((a,b)=>a+(b-mu)*(b-mu),0)/d.length);
+  const c=[],mitad=(k-1)/2;
+  for(let i=0;i<k-1;i++)c.push(mu+sd*(i-mitad+0.5));
+  return c.filter(v=>v>d[0]&&v<d[d.length-1]);
+}
+const claseDe=(v,cs)=>{ if(v===null||!isFinite(v))return -1;
+  let i=0; while(i<cs.length&&v>cs[i])i++; return i; };
+function colorClase(i,k){
+  if(i<0) return '#e6e9ec';
+  const t=k<=1?1:i/(k-1), a=[226,240,236], b=[21,84,90];
+  return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*t)).join(',')+')';
+}
+
+// ------------------------------------------------------------------ mapa
+function agregarTerritorio(){
+  const c=cfg();
+  if(c.cubo==='dai'){
+    const dai=D.dai,casos={},pobL={},val={};
+    dai.localidades.forEach(l=>{casos[l]=0;pobL[l]=0;});
+    for(const [di,ai,lo,n] of dai.filas){
+      const k=ANIOS.indexOf(dai.anios[ai]);
+      if(k<S.desde||k>S.hasta) continue;
+      if(S.tipos.size&&!S.tipos.has(di)) continue;
+      casos[dai.localidades[lo]]+=n;
+    }
+    dai.localidades.forEach((l,li)=>{
+      let t=0;
+      for(let k=S.desde;k<=S.hasta;k++){
+        const ai=dai.anios.indexOf(ANIOS[k]); if(ai>=0)t+=dai.poblacion[ai][li];
+      }
+      pobL[l]=t; val[l]=S.medida==='tasa'?(t?casos[l]/t*1e5:null):casos[l];
+    });
+    return {val,casos,geo:D.geo.bog,nombre:k=>k,nivel:'loc'};
+  }
+  const zoom=(S.nivel!=='nacional'&&D.geoMpios[claveDpto()])?claveDpto():null;
+  const cubo=CUBO[c.cubo],cols=cubo.cols;
+  const campoTipo=c.cubo==='inmlcf'?'tipo':'delito',campoEdad=c.cubo==='inmlcf'?'edad':'etario';
+  const A=cols[campoTipo],AN=cols.anio,MP=cols.mpio,SX=cols.sexo,ED=cols[campoEdad],N=cols.n;
+  const casos={};
+  for(let i=0;i<cubo.n;i++){
+    const ai=AN[i];
+    if(ai<S.desde||ai>S.hasta) continue;
+    if(S.tipos.size&&!S.tipos.has(A[i])) continue;
+    if(S.edades.size&&!S.edades.has(ED[i])) continue;
+    if(S.sexos.size&&!S.sexos.has(SX[i])) continue;
+    const mi=MP[i];
+    if(zoom&&DPTO_DE[mi]!==zoom) continue;
+    const k=zoom?MPIOS[mi]:DPTO_DE[mi];
+    casos[k]=(casos[k]||0)+N[i];
+  }
+  const pobK={};
+  if(c.poblacion&&S.medida==='tasa'){
+    let sxs=[...S.sexos].filter(v=>v<2); if(!sxs.length)sxs=[0,1];
+    const eds=tramosPoblacion(c,S.edades);
+    for(let mi=0;mi<NM;mi++){
+      if(zoom&&DPTO_DE[mi]!==zoom) continue;
+      const k=zoom?MPIOS[mi]:DPTO_DE[mi];
+      let t=0;
+      for(let ai=S.desde;ai<=S.hasta;ai++)
+        for(const sx of sxs) for(const ei of eds)
+          t+=POB[pobIdx(ai,mi,sx,ei,0)]+POB[pobIdx(ai,mi,sx,ei,1)];
+      pobK[k]=(pobK[k]||0)+t;
+    }
+  }
+  const geo=zoom?D.geoMpios[zoom]:D.geo.co, val={};
+  for(const k in geo.paths){
+    const cs=casos[k]||0;
+    val[k]=S.medida==='tasa'?(pobK[k]?cs/pobK[k]*1e5:null):cs;
+  }
+  return {val,casos,geo,zoom,
+    nombre:k=>zoom?(geo.nombres[k]||k):(NOMBRE_DPTO[k]||k),
+    nivel:zoom?'mpio':'dpto'};
+}
+const claveDpto=()=>S.nivel==='dpto'?S.terr:(S.nivel==='mpio'?S.terr.slice(0,2):null);
+
+// ------------------------------------------------------------------ render
+let ULT=[];   // series dibujadas, para el globo comparativo
+let EJEX=[];
+
+function render(){
+  pintarDefinicion(); actualizarEtiquetas();
+  const activas=S.series.length?S.series:[snapshot('Selección actual')];
+  const datos=activas.map(s=>({s,r:valores(Object.assign({},s,
+    {medida:S.medida,agrupar:S.agrupar,desde:S.desde,hasta:S.hasta}))}));
+  dibujarGrafica(datos); dibujarKpis(datos[0]); dibujarDonut(datos);
+  dibujarMapa(); dibujarTabla();
+  document.getElementById('tituloGrafica').textContent =
+    'Evolución — '+(S.medida==='tasa'?'tasa × 100.000 hab.':'casos');
+}
+function snapshot(nombre){
+  return {nombre,fuente:S.fuente,tipos:new Set(S.tipos),medida:S.medida,
+    desde:S.desde,hasta:S.hasta,agrupar:S.agrupar,edades:new Set(S.edades),
+    sexos:new Set(S.sexos),nivel:S.nivel,terr:S.terr};
+}
+
+/* Descripción de una serie como pares etiqueta/valor: sin esto no se sabe si
+   «Hombre» es el sexo o «14 a 17» la edad. */
+function detalles(s){
+  const c=D.fuentes.find(f=>f.id===s.fuente), lt=listaTipos(c), le=listaEdades(c);
+  const d=[['Fuente', c.corto]];
+  d.push(['Indicador', s.tipos.size?[...s.tipos].map(i=>lt[i]).join(', ')
+    :'Todos los de la fuente']);
+  d.push(['Medida', S.medida==='tasa'?'Tasa × 100.000 hab.':'Casos (absolutos)']);
+  d.push(['Periodo', s.agrupar?ANIOS[s.desde]+'–'+ANIOS[s.hasta]+' (agrupado)'
+    :ANIOS[s.desde]+'–'+ANIOS[s.hasta]]);
+  d.push(['Territorio', s.nivel==='nacional'?(c.cubo==='dai'?'Bogotá D.C.':'Colombia')
+    :s.nivel==='dpto'?(NOMBRE_DPTO[s.terr]||s.terr)
+    :s.nivel==='loc'?s.terr:(NOMBRE_MPIO[MPIOS.indexOf(s.terr)]||s.terr)]);
+  if(le.length) d.push(['Edad', s.edades.size?[...s.edades].map(i=>le[i]).join(', '):'Todas']);
+  if(c.sexo) d.push(['Sexo', s.sexos.size&&s.sexos.size<D.sexos.length
+    ?[...s.sexos].map(i=>D.sexos[i]).join(', '):'Todos']);
+  return d;
+}
+
+/* Nombre corto pero distinguible: si dos series solo difieren en el sexo, sus
+   nombres tienen que reflejarlo, o la leyenda no sirve para nada. */
+function nombreAuto(){
+  const c=cfg(), lt=listaTipos(c), le=listaEdades(c), p=[];
+  if(S.tipos.size===1) p.push(lt[[...S.tipos][0]]);
+  else if(S.tipos.size) p.push(S.tipos.size+' tipos');
+  else p.push('Todos');
+  if(S.nivel==='dpto') p.push(NOMBRE_DPTO[S.terr]||S.terr);
+  else if(S.nivel==='mpio') p.push(NOMBRE_MPIO[MPIOS.indexOf(S.terr)]||S.terr);
+  else if(S.nivel==='loc') p.push(S.terr);
+  if(c.sexo && S.sexos.size && S.sexos.size<D.sexos.length)
+    p.push([...S.sexos].map(i=>D.sexos[i]).join('/'));
+  if(le.length && S.edades.size){
+    const ids=[...S.edades].sort((a,b)=>a-b);
+    const pre=PRESETS.find(([,b])=>b && b.length===ids.length && b.every((x,i)=>x===ids[i]));
+    p.push(pre ? pre[0].replace(/\s*\(.*\)/,'') : ids.map(i=>le[i]).join('+'));
+  }
+  return p.join(' · ');
+}
+
+function dibujarGrafica(datos){
+  const W=760,H=306,ml=62,mr=14,mt=16,mb=38;
+  const orden=new Map();
+  datos.forEach(d=>d.r.etiquetas.forEach(e=>{if(!orden.has(String(e)))orden.set(String(e),e);}));
+  const et=[...orden.values()].sort((a,b)=>{
+    const na=Number(a),nb=Number(b);
+    return (isFinite(na)&&isFinite(nb))?na-nb:String(a).localeCompare(String(b));});
+  datos.forEach(d=>{
+    const m=new Map(d.r.etiquetas.map((e,i)=>[String(e),d.r.valores[i]]));
+    d.r.serie=et.map(e=>m.has(String(e))?m.get(String(e)):null);
+  });
+  ULT=datos; EJEX=et;
+  const todos=datos.flatMap(d=>d.r.serie.filter(v=>v!==null&&isFinite(v)));
+  const max=Math.max(1,...todos), n=et.length;
+  const esc=v=>H-mb-(v/max)*(H-mb-mt);
+  const px=i=>n===1?ml+(W-ml-mr)/2:ml+i*(W-ml-mr)/(n-1);
+  let sv=`<svg viewBox="0 0 ${W} ${H}" id="svgG">`;
+  for(let g=0;g<=4;g++){
+    const v=max*g/4,y=esc(v);
+    sv+=`<line x1="${ml}" y1="${y.toFixed(1)}" x2="${W-mr}" y2="${y.toFixed(1)}" stroke="#e6eaee"/>`
+      + `<text x="${ml-8}" y="${(y+4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#6c757d">${fmt(v)}</text>`;
+  }
+  et.forEach((e,i)=>{ if(n>13&&i%2&&i!==n-1) return;
+    sv+=`<text x="${px(i).toFixed(1)}" y="${H-mb+16}" text-anchor="middle" font-size="10.5" fill="#6c757d">${e}</text>`;});
+  if(S.tipoGrafica==='barras'){
+    const bw=(W-ml-mr)/n*0.74/datos.length;
+    datos.forEach((d,k)=>d.r.serie.forEach((v,i)=>{
+      if(v===null) return;
+      const x=px(i)-(W-ml-mr)/n*0.37+k*bw, y=esc(v);
+      sv+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(1,bw-1.5).toFixed(1)}" `
+        + `height="${(H-mb-y).toFixed(1)}" rx="2" fill="${COLORES[k%6]}" opacity=".92"/>`;
+      if(S.etiquetas&&datos.length<=2&&bw>15)
+        sv+=`<text x="${(x+bw/2-.75).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" `
+          + `font-size="9.5" font-weight="600" fill="#2b2d42">${fmt(v)}</text>`;
+    }));
+  } else {
+    datos.forEach((d,k)=>{
+      const pts=d.r.serie.map((v,i)=>(v===null||!isFinite(v))?null:{x:px(i),y:esc(v),i,v}).filter(Boolean);
+      if(pts.length>1)
+        sv+=`<polyline points="${pts.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')}" `
+          + `fill="none" stroke="${COLORES[k%6]}" stroke-width="2.3" stroke-linejoin="round"/>`;
+      pts.forEach(p=>{
+        sv+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.6" fill="#fff" `
+          + `stroke="${COLORES[k%6]}" stroke-width="2"/>`;
+        if(S.etiquetas&&datos.length<=2&&(n<=13||p.i%2===0))
+          sv+=`<text x="${p.x.toFixed(1)}" y="${(p.y-8).toFixed(1)}" text-anchor="middle" `
+            + `font-size="9.5" font-weight="600" fill="#2b2d42">${fmt(p.v)}</text>`;
+      });
+    });
+  }
+  sv+=`<line id="cruz" x1="0" y1="${mt}" x2="0" y2="${H-mb}" stroke="#2b2d42" `
+    + `stroke-width="1" stroke-dasharray="3 3" opacity="0"/>`;
+  sv+=`<rect id="capa" x="${ml}" y="${mt}" width="${W-ml-mr}" height="${H-mb-mt}" fill="transparent"/>`;
+  sv+='</svg>';
+  document.getElementById('grafica').innerHTML=sv;
+  activarGlobo(px,esc,n,ml,mr,W);
+  document.getElementById('notaGrafica').textContent = S.medida==='tasa'
+    ? 'Tasa = casos ÷ población del mismo año, edad, sexo y territorio × 100.000.'
+      +(S.agrupar?' En rangos agrupados el denominador son personas-año.':'')
+    : 'Conteo de casos registrados.';
+}
+
+/* Globo comparativo: al señalar un punto muestra el valor de TODAS las series en
+   ese año, con la más cercana al cursor en negrilla. */
+function activarGlobo(px,esc,n,ml,mr,W){
+  const svg=document.getElementById('svgG'), capa=document.getElementById('capa');
+  const cruz=document.getElementById('cruz'), globo=document.getElementById('globo');
+  if(!capa) return;
+  const ocultar=()=>{globo.style.opacity=0;cruz.setAttribute('opacity',0);};
+  capa.addEventListener('mouseleave',ocultar);
+  capa.addEventListener('mousemove',ev=>{
+    const caja=svg.getBoundingClientRect();
+    const vx=(ev.clientX-caja.left)/caja.width*W;
+    let i=0,mejor=Infinity;
+    for(let j=0;j<n;j++){const d=Math.abs(px(j)-vx); if(d<mejor){mejor=d;i=j;}}
+    const vy=(ev.clientY-caja.top)/caja.height*(svg.viewBox.baseVal.height);
+    let act=-1,mejorY=Infinity;
+    ULT.forEach((d,k)=>{
+      const v=d.r.serie[i];
+      if(v===null||!isFinite(v)) return;
+      const dy=Math.abs(esc(v)-vy);
+      if(dy<mejorY){mejorY=dy;act=k;}
+    });
+    cruz.setAttribute('x1',px(i).toFixed(1));
+    cruz.setAttribute('x2',px(i).toFixed(1));
+    cruz.setAttribute('opacity','.45');
+    const uds=S.medida==='tasa'?' × 100.000':' casos';
+    let html=`<div class="gt">${EJEX[i]}${uds}</div>`;
+    ULT.forEach((d,k)=>{
+      const v=d.r.serie[i];
+      html+=`<div class="gr${k===act?' act':''}">`
+        + `<span class="gs" style="background:${COLORES[k%6]}"></span>`
+        + `<span>${d.s.nombre}</span><span class="gv">${fmt(v)}</span></div>`;
+    });
+    globo.innerHTML=html;
+    globo.style.opacity=1;
+    const gw=globo.offsetWidth,gh=globo.offsetHeight;
+    let gx=ev.clientX+15, gy=ev.clientY-gh/2;
+    if(gx+gw>innerWidth-8) gx=ev.clientX-gw-15;
+    if(gy<6) gy=6;
+    if(gy+gh>innerHeight-6) gy=innerHeight-gh-6;
+    globo.style.left=gx+'px'; globo.style.top=gy+'px';
+  });
+}
+
+function dibujarKpis(d){
+  const tot=d.r.casos.reduce((a,b)=>a+b,0), pt=d.r.pob.reduce((a,b)=>a+b,0);
+  const tasa=pt?tot/pt*1e5:null, prom=d.r.pob.length?pt/d.r.pob.length:0;
+  document.getElementById('kpis').innerHTML=
+    `<div class="kpi"><div class="v">${fmtInt(tot)}</div><div class="k">Casos en el periodo</div></div>`
+  + `<div class="kpi t2"><div class="v">${tasa===null?'—':fmt(tasa)}</div><div class="k">Tasa × 100.000</div></div>`
+  + `<div class="kpi t3"><div class="v">${fmtInt(Math.round(prom))}</div><div class="k">Población expuesta (prom.)</div></div>`;
+  document.getElementById('totalTop').textContent=
+    fmtInt(tot)+' casos · '+ANIOS[S.desde]+'–'+ANIOS[S.hasta];
+}
+function dibujarDonut(datos){
+  const d=datos[0], tot=d.r.casos.reduce((a,b)=>a+b,0), pt=d.r.pob.reduce((a,b)=>a+b,0);
+  const tasa=pt?tot/pt*1e5:null;
+  const vs=d.r.valores.filter(v=>v!==null&&isFinite(v));
+  const pri=vs[0], ult=vs[vs.length-1];
+  const va=(pri&&ult)?(ult-pri)/pri*100:null;
+  const max=Math.max(...vs,1), frac=Math.min(1,(ult||0)/max);
+  const R=50,C=2*Math.PI*R;
+  document.getElementById('donut').innerHTML=
+    `<svg viewBox="0 0 150 128" style="max-width:185px;margin:0 auto 8px">
+      <circle cx="75" cy="62" r="${R}" fill="none" stroke="#e6eaee" stroke-width="12"/>
+      <circle cx="75" cy="62" r="${R}" fill="none" stroke="var(--teal)" stroke-width="12"
+        stroke-linecap="round" stroke-dasharray="${(C*frac).toFixed(1)} ${C.toFixed(1)}"
+        transform="rotate(-90 75 62)"/>
+      <text x="75" y="60" text-anchor="middle" font-size="20" font-weight="650" fill="#2a9d8f">
+        ${tasa===null?fmtInt(tot):fmt(tasa)}</text>
+      <text x="75" y="77" text-anchor="middle" font-size="10" fill="#6c757d">
+        ${S.medida==='tasa'?'por 100.000':'casos'}</text>
+      <text x="75" y="95" text-anchor="middle" font-size="10"
+        fill="${va===null?'#6c757d':(va>0?'#e76f51':'#2a9d8f')}">
+        ${va===null?'':(va>0?'▲':'▼')+' '+Math.abs(va).toFixed(1)+'% en el periodo'}</text>
+    </svg>`;
+}
+
+function dibujarMapa(){
+  const {val,casos,geo,zoom,nombre,nivel}=agregarTerritorio();
+  const vals=Object.values(val).filter(v=>v!==null&&isFinite(v));
+  const cs=cortes(vals,S.metodo,S.clases), k=cs.length+1;
+  let sv=`<svg viewBox="0 0 ${geo.w} ${geo.h}">`;
+  for(const id in geo.paths){
+    const v=val[id], ci=claseDe(v,cs);
+    sv+=`<path class="zona${S.terr===id?' sel':''}" d="${geo.paths[id]}" `
+      + `fill="${colorClase(ci,k)}" data-id="${id}">`
+      + `<title>${nombre(id)}\n${S.medida==='tasa'
+          ?'Tasa: '+fmt(v)+'\nCasos: '+fmtInt(casos[id]||0):'Casos: '+fmtInt(casos[id]||0)}</title></path>`;
+  }
+  sv+='</svg>';
+  const cont=document.getElementById('mapa'); cont.innerHTML=sv;
+  cont.querySelectorAll('.zona').forEach(p=>p.onclick=()=>{
+    const id=p.dataset.id;
+    if(nivel==='loc'){S.nivel=(S.nivel==='loc'&&S.terr===id)?'nacional':'loc';S.terr=id;}
+    else if(nivel==='mpio'){S.nivel=(S.nivel==='mpio'&&S.terr===id)?'dpto':'mpio';
+      S.terr=S.nivel==='dpto'?id.slice(0,2):id;}
+    else {S.nivel='dpto';S.terr=id;}
+    pintarTerritorio(); render();
+  });
+  const lims=[Math.min(...vals),...cs,Math.max(...vals)];
+  let leg=`<div style="font-size:10px;color:var(--suave);margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em">`
+    +(S.medida==='tasa'?'Tasa × 100.000':'Casos')+`</div>`;
+  for(let i=0;i<k;i++)
+    leg+=`<div><i style="background:${colorClase(i,k)}"></i>${fmt(lims[i])} – ${fmt(lims[i+1])}</div>`;
+  document.getElementById('leyenda').innerHTML=leg;
+  const orden=Object.keys(val).filter(d=>val[d]!==null).sort((a,b)=>val[b]-val[a]).slice(0,5);
+  document.getElementById('rankingMapa').innerHTML=
+    '<b style="color:var(--tinta)">Cinco más altos</b><br>'
+    +orden.map((d,i)=>`${i+1}. ${nombre(d)}: ${fmt(val[d])}`).join('<br>');
+  const r=document.getElementById('ruta'), c=cfg();
+  if(c.cubo==='dai') r.innerHTML='Bogotá D.C. · localidades';
+  else if(zoom) r.innerHTML=`<b data-ir="nacional">Colombia</b> › ${NOMBRE_DPTO[zoom]||zoom}`
+    +(S.nivel==='mpio'?` › ${NOMBRE_MPIO[MPIOS.indexOf(S.terr)]||S.terr}`:'')+' — municipios';
+  else r.innerHTML='Colombia — departamentos. Haz clic en uno para ver sus municipios.';
+  r.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>{
+    S.nivel='nacional';S.terr='';pintarTerritorio();render();});
+  document.getElementById('tituloMapa').textContent=
+    'Mapa — '+(S.medida==='tasa'?'tasa × 100.000':'casos');
+}
+
+function dibujarTabla(){
+  const c=cfg(), t=document.getElementById('tabla');
+  let filas=[],encabezado='';
+  if(c.cubo==='dai'){
+    const dai=D.dai, li=S.nivel==='loc'?dai.localidades.indexOf(S.terr):-1;
+    const acum=new Map(),pobM=new Map();
+    for(const [di,ai,lo,n] of dai.filas){
+      const k=ANIOS.indexOf(dai.anios[ai]);
+      if(k<S.desde||k>S.hasta) continue;
+      if(S.tipos.size&&!S.tipos.has(di)) continue;
+      if(li>=0&&lo!==li) continue;
+      const key=S.desglose==='tipo'?dai.delitos[di]
+        :S.desglose==='anio'?dai.anios[ai]:dai.localidades[lo];
+      acum.set(key,(acum.get(key)||0)+n);
+    }
+    dai.localidades.forEach((l,idx)=>{
+      if(li>=0&&idx!==li) return;
+      for(let k=S.desde;k<=S.hasta;k++){
+        const ai=dai.anios.indexOf(ANIOS[k]); if(ai<0) continue;
+        const key=S.desglose==='anio'?ANIOS[k]:(S.desglose==='tipo'?null:l);
+        if(key!==null) pobM.set(key,(pobM.get(key)||0)+dai.poblacion[ai][idx]);
+      }
+    });
+    encabezado=S.desglose==='anio'?'Año':(S.desglose==='tipo'?'Delito':'Localidad');
+    filas=[...acum.entries()].map(([k,v])=>{const p=pobM.get(k)||null;
+      return {k,casos:v,pob:p,tasa:p?v/p*1e5:null};});
+  } else {
+    const cubo=CUBO[c.cubo],cols=cubo.cols;
+    const campoTipo=c.cubo==='inmlcf'?'tipo':'delito',campoEdad=c.cubo==='inmlcf'?'edad':'etario';
+    const lt=listaTipos(c), le=listaEdades(c);
+    const A=cols[campoTipo],AN=cols.anio,MP=cols.mpio,SX=cols.sexo,ED=cols[campoEdad],N=cols.n;
+    const ft=S.nivel==='nacional'?null:{tipo:S.nivel,v:S.terr};
+    const clave=i=>({anio:ANIOS[AN[i]],dpto:NOMBRE_DPTO[DPTO_DE[MP[i]]]||DPTO_DE[MP[i]],
+      mpio:NOMBRE_MPIO[MP[i]],edad:le[ED[i]]||'—',sexo:D.sexos[SX[i]],tipo:lt[A[i]]})[S.desglose];
+    const acum=new Map();
+    for(let i=0;i<cubo.n;i++){
+      const ai=AN[i];
+      if(ai<S.desde||ai>S.hasta) continue;
+      if(S.tipos.size&&!S.tipos.has(A[i])) continue;
+      if(S.edades.size&&!S.edades.has(ED[i])) continue;
+      if(S.sexos.size&&!S.sexos.has(SX[i])) continue;
+      if(ft&&!mpioPasa(MP[i],ft)) continue;
+      const k=clave(i); acum.set(k,(acum.get(k)||0)+N[i]);
+    }
+    const pobPor=poblacionDesglosada(c);
+    encabezado={anio:'Año',dpto:'Departamento',mpio:'Municipio',edad:'Edad',
+      sexo:'Sexo',tipo:'Tipo'}[S.desglose];
+    filas=[...acum.entries()].map(([k,v])=>{const p=pobPor?pobPor.get(k):null;
+      return {k,casos:v,pob:p||null,tasa:p?v/p*1e5:null};});
+  }
+  filas.sort((a,b)=>S.desglose==='anio'?String(a.k).localeCompare(String(b.k)):b.casos-a.casos);
+  let h=`<thead><tr><th>${encabezado}</th><th>Casos</th><th>Población</th><th>Tasa × 100.000</th></tr></thead><tbody>`;
+  filas.forEach(f=>h+=`<tr><td>${f.k}</td><td>${fmtInt(f.casos)}</td>`
+    +`<td>${f.pob?fmtInt(Math.round(f.pob)):'—'}</td>`
+    +`<td>${f.tasa===null?'—':fmt(f.tasa)}</td></tr>`);
+  h+=`</tbody><tfoot><tr><th>Total</th><th>${fmtInt(filas.reduce((a,b)=>a+b.casos,0))}</th><th></th><th></th></tr></tfoot>`;
+  t.innerHTML=h; t.dataset.csv=JSON.stringify(filas);
+  document.getElementById('notaTabla').textContent=
+    filas.length+' filas. La población se muestra solo donde el denominador está definido sin ambigüedad.';
+}
+function poblacionDesglosada(c){
+  if(!c.poblacion||S.desglose==='tipo') return null;
+  let sxs=[...S.sexos].filter(v=>v<2); if(!sxs.length)sxs=[0,1];
+  const eds=tramosPoblacion(c,S.edades);
+  const ft=S.nivel==='nacional'?null:{tipo:S.nivel,v:S.terr};
+  const m=new Map(), add=(k,v)=>m.set(k,(m.get(k)||0)+v);
+  const eInm=c.edades==='inmlcf';
+  for(let mi=0;mi<NM;mi++){
+    if(ft&&!mpioPasa(mi,ft)) continue;
+    for(let ai=S.desde;ai<=S.hasta;ai++)
+      for(const sx of sxs) for(const ei of eds){
+        const v=POB[pobIdx(ai,mi,sx,ei,0)]+POB[pobIdx(ai,mi,sx,ei,1)];
+        if(!v) continue;
+        if(S.desglose==='anio') add(ANIOS[ai],v);
+        else if(S.desglose==='dpto') add(NOMBRE_DPTO[DPTO_DE[mi]]||DPTO_DE[mi],v);
+        else if(S.desglose==='mpio') add(NOMBRE_MPIO[mi],v);
+        else if(S.desglose==='sexo') add(D.sexos[sx],v);
+        else if(S.desglose==='edad'&&eInm) add(D.inmlcf.edades[ei],v);
+      }
+  }
+  return m;
+}
+
+// ------------------------------------------------------------------ UI
+function chips(cont,items,sel,onTog){
+  cont.innerHTML='';
+  items.forEach((it,i)=>{
+    const b=document.createElement('span');
+    b.className='chip'+(sel.has(i)?' on':''); b.textContent=it;
+    b.onclick=()=>onTog(i); cont.appendChild(b);
+  });
+}
+function pintarTipos(){
+  chips(document.getElementById('tipos'),listaTipos(cfg()),S.tipos,i=>{
+    S.tipos.has(i)?S.tipos.delete(i):S.tipos.add(i); pintarTipos(); render();});
+}
+function pintarEdades(){
+  const c=cfg(),cont=document.getElementById('edades'),pre=document.getElementById('presetsEdad');
+  if(c.edades==='ninguno'){
+    cont.innerHTML='<span class="nota">Esta fuente no publica la edad de la víctima.</span>';
+    pre.innerHTML=''; return;
+  }
+  chips(cont,listaEdades(c),S.edades,i=>{
+    S.edades.has(i)?S.edades.delete(i):S.edades.add(i); pintarEdades(); render();});
+  document.getElementById('edadInfo').textContent=c.edades==='ponal'?'(la PONAL solo publica tres)':'';
+  pre.innerHTML='';
+  const lista=c.edades==='inmlcf'?PRESETS
+    :[['Todas',null],['Menores',[0]],['Adolescentes',[1]],['Adultos',[2]]];
+  lista.forEach(([n,ids])=>{
+    const b=document.createElement('span'); b.className='chip pre'; b.textContent=n;
+    b.onclick=()=>{S.edades=new Set(ids||[]);pintarEdades();render();};
+    pre.appendChild(b);
+  });
+  pintarRangos();
+}
+function pintarRangos(){
+  const cont=document.getElementById('rangosPropios'); cont.innerHTML='';
+  S.rangos.forEach((r,i)=>{
+    const b=document.createElement('span'); b.className='chip pre';
+    b.innerHTML=`${r.nombre} <b style="color:var(--azul)">+</b> <b style="color:var(--coral)">✕</b>`;
+    b.onclick=e=>{
+      const t=e.target.textContent;
+      if(t==='+'){S.edades=new Set(r.bins);
+        S.series.push(Object.assign(snapshot(r.nombre),{edades:new Set(r.bins)}));
+        pintarSeries(); render();}
+      else if(t==='✕'){S.rangos.splice(i,1);pintarRangos();}
+      else {S.edades=new Set(r.bins);pintarEdades();render();}
+    };
+    cont.appendChild(b);
+  });
+}
+function pintarSexos(){
+  const c=cfg(),cont=document.getElementById('sexos');
+  if(!c.sexo){cont.innerHTML='<span class="nota">Esta fuente no publica el sexo.</span>';return;}
+  chips(cont,D.sexos,S.sexos,i=>{
+    S.sexos.has(i)?S.sexos.delete(i):S.sexos.add(i);pintarSexos();render();});
+}
+function pintarTerritorio(){
+  const c=cfg(),sel=document.getElementById('terr'),niv=document.getElementById('nivel');
+  const caja=document.getElementById('cajaTerr'),et=document.getElementById('etTerr');
+  if(c.cubo==='dai'){
+    niv.innerHTML='<option value="nacional">Bogotá (toda la ciudad)</option><option value="loc">Una localidad</option>';
+    if(S.nivel!=='loc') S.nivel='nacional';
+  } else {
+    niv.innerHTML='<option value="nacional">Colombia (total nacional)</option>'
+      +'<option value="dpto">Un departamento</option><option value="mpio">Un municipio</option>';
+    if(S.nivel==='loc') S.nivel='nacional';
+  }
+  niv.value=S.nivel;
+  if(S.nivel==='nacional'){caja.style.display='none';return;}
+  caja.style.display='';
+  et.textContent = S.nivel==='dpto'?'Elige el departamento'
+    :S.nivel==='loc'?'Elige la localidad':'Elige el municipio';
+  let ops;
+  if(c.cubo==='dai') ops=D.dai.localidades.slice().sort().map(l=>[l,l]);
+  else if(S.nivel==='dpto') ops=Object.keys(NOMBRE_DPTO)
+    .sort((a,b)=>NOMBRE_DPTO[a].localeCompare(NOMBRE_DPTO[b])).map(c=>[c,NOMBRE_DPTO[c]]);
+  else ops=MPIOS.map((cc,i)=>[cc,NOMBRE_MPIO[i]+' — '+(NOMBRE_DPTO[cc.slice(0,2)]||'')])
+    .sort((a,b)=>a[1].localeCompare(b[1]));
+  sel.dataset.ops=JSON.stringify(ops);
+  filtrarTerr('');
+  if(!ops.find(o=>o[0]===S.terr)) S.terr=ops[0][0];
+  sel.value=S.terr;
+}
+function filtrarTerr(q){
+  const sel=document.getElementById('terr');
+  const ops=JSON.parse(sel.dataset.ops||'[]');
+  const n=q.trim().toLowerCase();
+  const vis=n?ops.filter(o=>o[1].toLowerCase().includes(n)):ops;
+  sel.innerHTML=vis.slice(0,400).map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+  if(vis.find(o=>o[0]===S.terr)) sel.value=S.terr;
+}
+function pintarDefinicion(){
+  const c=cfg(),lt=listaTipos(c);
+  const sel=S.tipos.size?[...S.tipos]:lt.map((_,i)=>i);
+  let html=`<div>${c.descripcion}</div>`;
+  sel.slice(0,6).forEach(i=>{
+    const def=(D.definiciones[c.id]||{})[lt[i]];
+    if(def) html+=`<b>${lt[i]}</b>${def}`;
+  });
+  document.getElementById('definicion').innerHTML=html;
+  document.getElementById('tituloFuente').textContent=c.nombre;
+  document.getElementById('avisoFuente').innerHTML=c.aviso?`<div class="aviso">${c.aviso}</div>`:'';
+}
+function pintarSeries(){
+  const ul=document.getElementById('listaSeries'); ul.innerHTML='';
+  S.series.forEach((s,i)=>{
+    const li=document.createElement('li');
+    li.innerHTML=`<div class="cab"><span class="swatch" style="background:${COLORES[i%6]}"></span>`
+      +`<span>${s.nombre}</span><span class="x">✕</span></div>`
+      +`<dl>${detalles(s).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+    li.querySelector('.x').onclick=()=>{S.series.splice(i,1);pintarSeries();render();};
+    ul.appendChild(li);
+  });
+  if(!S.series.length) ul.innerHTML='<li style="color:var(--suave);background:none;border-style:dashed">'
+    +'Sin series guardadas: se grafica la selección actual. Usa «+ Comparar esta selección» para fijarla.</li>';
+}
+function actualizarEtiquetas(){
+  const c=cfg(),lt=listaTipos(c),le=listaEdades(c);
+  const t=(id,v)=>document.getElementById(id).textContent=v;
+  t('vlPeriodo', S.modo==='anio'||S.desde===S.hasta ? String(ANIOS[S.desde])
+    : ANIOS[S.desde]+'–'+ANIOS[S.hasta]+(S.agrupar?' (agrup.)':''));
+  t('vlTipo', S.tipos.size?(S.tipos.size===1?lt[[...S.tipos][0]]:S.tipos.size+' seleccionados'):'Todos');
+  t('vlEdad', S.edades.size?(S.edades.size===1?le[[...S.edades][0]]:S.edades.size+' tramos'):'Todas');
+  t('vlSexo', !c.sexo?'no disponible':(S.sexos.size&&S.sexos.size<D.sexos.length
+    ?[...S.sexos].map(i=>D.sexos[i]).join(', '):'Todos'));
+  t('vlTerr', S.nivel==='nacional'?(c.cubo==='dai'?'Bogotá D.C.':'Colombia')
+    :S.nivel==='dpto'?(NOMBRE_DPTO[S.terr]||S.terr)
+    :S.nivel==='loc'?S.terr:(NOMBRE_MPIO[MPIOS.indexOf(S.terr)]||S.terr));
+}
+const seg=(id,v)=>document.querySelectorAll('#'+id+' button')
+  .forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));
+
+function sincronizarPeriodo(){
+  const uni=document.getElementById('anioUnico');
+  document.getElementById('cajaAnioUnico').style.display=S.modo==='anio'?'':'none';
+  document.getElementById('cajaRango').style.display=S.modo==='anio'?'none':'';
+  if(S.modo==='anio'){ S.hasta=S.desde; uni.value=S.desde; }
+  document.getElementById('anioDesde').value=S.desde;
+  document.getElementById('anioHasta').value=S.hasta;
+}
+function initFuente(){
+  const c=cfg();
+  S.tipos=new Set(); S.edades=new Set();
+  const [a0,a1]=c.anios;
+  const sd=document.getElementById('anioDesde'),sh=document.getElementById('anioHasta'),
+        su=document.getElementById('anioUnico');
+  sd.innerHTML='';sh.innerHTML='';su.innerHTML='';
+  ANIOS.forEach((a,i)=>{ if(a<a0||a>a1) return;
+    const o=`<option value="${i}">${a}</option>`;
+    sd.insertAdjacentHTML('beforeend',o); sh.insertAdjacentHTML('beforeend',o);
+    su.insertAdjacentHTML('beforeend',o);});
+  S.desde=ANIOS.indexOf(a0); S.hasta=ANIOS.indexOf(a1);
+  if(S.modo==='anio') S.desde=S.hasta;
+  sincronizarPeriodo();
+  document.querySelectorAll('#navFuentes a').forEach(a=>a.classList.toggle('on',a.dataset.f===S.fuente));
+  pintarTipos(); pintarEdades(); pintarSexos(); pintarTerritorio();
+}
+
+function init(){
+  const nav=document.getElementById('navFuentes');
+  const iconos={inmlcf:'M8 1.5l6 3v4c0 3.2-2.4 5.6-6 7-3.6-1.4-6-3.8-6-7v-4z',
+    ponal:'M8 1.5l5.5 2.5v5c0 3-2.3 5.3-5.5 6.5C4.8 14.3 2.5 12 2.5 9V4z',
+    dai:'M8 14.5s5-4.6 5-8a5 5 0 10-10 0c0 3.4 5 8 5 8z'};
+  D.fuentes.forEach(f=>{
+    const a=document.createElement('a'); a.dataset.f=f.id;
+    a.innerHTML=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">`
+      +`<path d="${iconos[f.id]||iconos.inmlcf}"/></svg>${f.corto}`;
+    a.onclick=()=>{S.fuente=f.id;S.series=[];pintarSeries();initFuente();render();};
+    nav.appendChild(a);
+  });
+  document.querySelectorAll('[data-scroll]').forEach(a=>a.onclick=()=>
+    document.getElementById(a.dataset.scroll+'-card').scrollIntoView({behavior:'smooth'}));
+  document.getElementById('medida').onclick=e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    S.medida=b.dataset.v; seg('medida',S.medida); render();};
+  document.querySelectorAll('.dd > button').forEach(b=>b.onclick=e=>{
+    e.stopPropagation();
+    const dd=b.parentElement, ab=dd.classList.contains('abierto');
+    document.querySelectorAll('.dd').forEach(x=>x.classList.remove('abierto'));
+    dd.classList.toggle('abierto',!ab);});
+  document.querySelectorAll('.panelDd').forEach(p=>p.onclick=e=>e.stopPropagation());
+  document.addEventListener('click',()=>document.querySelectorAll('.dd')
+    .forEach(x=>x.classList.remove('abierto')));
+  document.querySelectorAll('[data-todos]').forEach(b=>b.onclick=()=>{
+    S.tipos=new Set(listaTipos(cfg()).map((_,i)=>i));pintarTipos();render();});
+  document.querySelectorAll('[data-ninguno]').forEach(b=>b.onclick=()=>{
+    S.tipos=new Set();pintarTipos();render();});
+  document.getElementById('modoPeriodo').onclick=e=>{
+    if(!e.target.dataset.v) return;
+    S.modo=e.target.dataset.v; seg('modoPeriodo',S.modo);
+    if(S.modo==='anio') S.hasta=S.desde;
+    else {  // al volver a rango se recupera todo el periodo de la fuente
+      const c=cfg(); S.desde=ANIOS.indexOf(c.anios[0]); S.hasta=ANIOS.indexOf(c.anios[1]);
+    }
+    sincronizarPeriodo(); render();};
+  document.getElementById('anioUnico').onchange=e=>{
+    S.desde=+e.target.value; S.hasta=S.desde; sincronizarPeriodo(); render();};
+  document.getElementById('anioDesde').onchange=e=>{S.desde=+e.target.value;
+    if(S.hasta<S.desde) S.hasta=S.desde; sincronizarPeriodo(); render();};
+  document.getElementById('anioHasta').onchange=e=>{S.hasta=+e.target.value;
+    if(S.hasta<S.desde) S.desde=S.hasta; sincronizarPeriodo(); render();};
+  document.getElementById('agrupar').onchange=e=>{S.agrupar=e.target.checked;render();};
+  document.getElementById('etiquetas').onchange=e=>{S.etiquetas=e.target.checked;render();};
+  document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{
+    const c=cfg(),fin=ANIOS.indexOf(c.anios[1]),ini=ANIOS.indexOf(c.anios[0]);
+    const p=b.dataset.preset;
+    S.hasta=fin; S.desde=p==='todos'?ini:Math.max(ini,fin-(p==='ult5'?4:9));
+    sincronizarPeriodo(); render();});
+  document.getElementById('tipoGrafica').onclick=e=>{if(e.target.dataset.v){
+    S.tipoGrafica=e.target.dataset.v;seg('tipoGrafica',S.tipoGrafica);render();}};
+  document.getElementById('desglose').onclick=e=>{if(e.target.dataset.v){
+    S.desglose=e.target.dataset.v;seg('desglose',S.desglose);render();}};
+  document.getElementById('clases').onclick=e=>{if(e.target.dataset.v){
+    S.clases=+e.target.dataset.v;seg('clases',S.clases);render();}};
+  document.getElementById('metodo').onchange=e=>{S.metodo=e.target.value;render();};
+  document.getElementById('nivel').onchange=e=>{S.nivel=e.target.value;pintarTerritorio();render();};
+  document.getElementById('terr').onchange=e=>{S.terr=e.target.value;render();};
+  document.getElementById('buscaTerr').oninput=e=>filtrarTerr(e.target.value);
+  document.getElementById('guardarRango').onclick=()=>{
+    const inp=document.getElementById('nombreRango');
+    const n=inp.value.trim(); if(!n||!S.edades.size) return;
+    S.rangos.push({nombre:n,bins:[...S.edades]}); inp.value=''; pintarRangos();};
+  document.getElementById('addSerie').onclick=()=>{
+    S.series.push(snapshot(nombreAuto())); pintarSeries(); render();};
+  document.getElementById('csv').onclick=()=>{
+    const filas=JSON.parse(document.getElementById('tabla').dataset.csv||'[]');
+    const txt=['categoria,casos,poblacion,tasa_x_100000'].concat(filas.map(f=>
+      [`"${f.k}"`,f.casos,f.pob===null?'':Math.round(f.pob),
+       f.tasa===null?'':f.tasa.toFixed(4)].join(','))).join('\n');
+    const a=document.createElement('a');
+    a.href='data:text/csv;charset=utf-8,'+encodeURIComponent('﻿'+txt);
+    a.download='violencias_filtrado.csv'; a.click();};
+  document.getElementById('piePanel').innerHTML=D.meta.subtitulo;
+  document.getElementById('metodologia').innerHTML=D.meta.metodologia;
+  initFuente(); pintarSeries(); render();
+}
+init();
+}
+__ARRANQUE__
+</script>
+</body>
+</html>

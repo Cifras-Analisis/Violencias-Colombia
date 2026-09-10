@@ -1,0 +1,33 @@
+# ---------------------------------------------------------------------------
+# Microdatos: NO van al repositorio.
+# Son datos abiertos y pesan ~3 GB, muy por encima del límite de GitHub (100 MB
+# por archivo). Se reproducen con scripts/descargar_fuentes.sh y las descargas
+# del DANE documentadas en fuentes_adicionales/FUENTES.md.
+# ---------------------------------------------------------------------------
+*.csv
+*.xls
+*.xlsx
+*.ods
+*.geojson
+*.geojson.zip
+!Tablero_violencias.xlsx
+
+# Geometría descargada (se reconstruye con build_geo_municipios.py)
+fuentes_adicionales/GEO_colombia_municipios_topo.json
+
+# Cubos intermedios: se regeneran con los scripts de build
+salida/
+
+# Tablero de un solo archivo (19,6 MB). La versión publicable está en docs/,
+# con los datos aparte para que cargue rápido.
+dashboard_tasas.html
+dashboard_juventudes.html
+
+# Locales
+.claude/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+_*.py
+_*.json
+_*.txt
