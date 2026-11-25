@@ -224,6 +224,16 @@ def main():
     for f in FUENTES:
         f["aviso"] = f["aviso"].replace("__CORTE__", dai.get("corte", "sin declarar"))
 
+    # Fuentes de series (FGN, ICBF, SIUCE, informes) construidas por build_series.py.
+    # Si no existen, el tablero sigue funcionando solo con las fuentes de cubo.
+    series_path = os.path.join(OUT, "series.json")
+    if os.path.exists(series_path):
+        series = json.load(io.open(series_path, encoding="utf-8"))
+        print("series.json -> {} fuentes de series".format(len(series.get("fuentes", []))))
+    else:
+        series = {"fuentes": []}
+        print("series.json no encontrado: solo fuentes de cubo")
+
     # ---- lista unificada de municipios
     todos = sorted(set(casos["municipios"]) | set(pob["municipios"]))
     ix = {c: i for i, c in enumerate(todos)}
@@ -268,7 +278,7 @@ def main():
 
     payload = {
         "meta": {
-            "subtitulo": "INMLCF y Policía Nacional · población DANE · "
+            "subtitulo": "INMLCF · Policía · Bogotá · FGN · ICBF · SIUCE y otros · población DANE · "
                          "{} municipios · generado {}".format(n_mpio, casos["meta"]["generado"]),
             "metodologia": METODOLOGIA,
             "casos_por_tipo": casos["meta"]["casos_por_tipo"],
@@ -288,6 +298,7 @@ def main():
         "geoMpios": geo_mpios,
         "fuentes": FUENTES,
         "definiciones": DEFINICIONES,
+        "series": series,
     }
 
     plantilla = io.open(os.path.join(BASE, "scripts", "plantilla_tasas.html"),

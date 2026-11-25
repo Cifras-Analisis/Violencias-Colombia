@@ -48,6 +48,46 @@ ETIQ_JUD = [
     "(55 a 59)", "(60 a 64)", "(65 a 69)", "(70 a 74)", "(75 a 79)", "(80 y más)",
 ]
 
+# Tramos de edad con que la Fiscalía publica sus procesados: 14-17, 18-26, 27-59 y
+# 60+. Se recortan exactos desde las edades simples para que la tasa de procesados
+# por 100.000 habitantes use el mismo grupo del numerador y del denominador.
+TRAMOS_FGN = [
+    (0, 4), (5, 9), (10, 13), (14, 17), (18, 26), (27, 59), (60, 100),
+]
+ETIQ_FGN = [
+    "(00 a 04)", "(05 a 09)", "(10 a 13)", "(14 a 17)", "(18 a 26)", "(27 a 59)",
+    "(60 y más)",
+]
+
+# Tramos del PARD (ICBF): 0-5, 6-11, 12-17 y 18+. Se recortan exactos desde las
+# edades simples para que la tasa de procesos por 100.000 NNA use el mismo grupo
+# del numerador y del denominador (antes se aproximaba con los bins judiciales).
+TRAMOS_PARD = [
+    (0, 5), (6, 11), (12, 17), (18, 100),
+]
+ETIQ_PARD = [
+    "(00 a 05)", "(06 a 11)", "(12 a 17)", "(18 y más)",
+]
+
+# Rangos del RNMC de la Policía (traslados por protección, art. 155 de la Ley 1801):
+# 14-18, 19-29, 30-59 y 60+. Se recortan exactos para que la tasa de traslados de
+# cada rango use el mismo grupo de edad en el numerador y en el denominador.
+TRAMOS_RNMC = [
+    (0, 13), (14, 18), (19, 29), (30, 59), (60, 100),
+]
+ETIQ_RNMC = [
+    "(00 a 13)", "(14 a 18)", "(19 a 29)", "(30 a 59)", "(60 y más)",
+]
+
+# Todos los esquemas deedad que se pre-agregan, con sus tramos y sus rótulos.
+ESQUEMAS = {
+    "quinquenal": (TRAMOS_QUIN, ETIQ_QUIN),
+    "judicial": (TRAMOS_JUD, ETIQ_JUD),
+    "fgn": (TRAMOS_FGN, ETIQ_FGN),
+    "pard": (TRAMOS_PARD, ETIQ_PARD),
+    "rnmc": (TRAMOS_RNMC, ETIQ_RNMC),
+}
+
 N_EDAD = 18
 N_SEXO = 2   # 0 Hombre, 1 Mujer
 N_AREA = 2   # 0 Cabecera, 1 Centros poblados y rural disperso
@@ -207,7 +247,7 @@ def procesar(path, acum, municipios, nombres, mapas):
 
 
 def main():
-    mapas = {"quinquenal": mapa_edad(TRAMOS_QUIN), "judicial": mapa_edad(TRAMOS_JUD)}
+    mapas = {k: mapa_edad(t) for k, (t, _e) in ESQUEMAS.items()}
     acum = {k: {} for k in mapas}
     municipios, nombres = {}, {}
 
@@ -229,20 +269,20 @@ def main():
         "municipios": codigos,
         "nombres": [nombres[c][0] for c in codigos],
         "departamentos": [nombres[c][1] for c in codigos],
-        "esquemas": {
-            "quinquenal": ETIQ_QUIN,
-            "judicial": ETIQ_JUD,
-        },
+        "esquemas": {k: e for k, (_t, e) in ESQUEMAS.items()},
         "forma": [len(ANIOS), n_mpio, N_SEXO, N_EDAD, N_AREA],
+        "formas": {k: [len(ANIOS), n_mpio, N_SEXO, len(t), N_AREA]
+                   for k, (t, _e) in ESQUEMAS.items()},
         "datos": {},
     }
 
     # Arreglo denso: [anio][mpio][sexo][edad][area]
     for esquema in mapas:
-        total = len(ANIOS) * n_mpio * N_SEXO * N_EDAD * N_AREA
+        n_edad = len(ESQUEMAS[esquema][0])
+        total = len(ANIOS) * n_mpio * N_SEXO * n_edad * N_AREA
         plano = [0] * total
         for (ai, mi, sx, ei, ar), v in acum[esquema].items():
-            idx = (((ai * n_mpio + mi) * N_SEXO + sx) * N_EDAD + ei) * N_AREA + ar
+            idx = (((ai * n_mpio + mi) * N_SEXO + sx) * n_edad + ei) * N_AREA + ar
             plano[idx] = v
         salida["datos"][esquema] = plano
         print("  {}: {:,} celdas, {:,} no vacías".format(
