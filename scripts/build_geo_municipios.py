@@ -50,6 +50,8 @@ ALIAS = {
     ("narino", "eltablon"): "tablondegomez",
     ("narino", "cuaspud"): "cuaspudcarlosama",
     ("sucre", "tolu"): "santiagodetolu",
+    # sin este alias, la similitud la cruzaba con Cucutilla (54223)
+    ("nortedesantander", "cucuta"): "sanjosedecucuta",
 }
 # Casos donde también cambia el nombre del departamento
 ALIAS_DPTO = {
